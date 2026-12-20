@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاينل الأحياء — تدريب كامل</title>
+<meta name="claude:search" content="A biology final exam trainer covering ten textbook chapters, from the chemistry of life and the cell to digestion, circulation, reproduction and inheritance. Students take a timed 40-question mock exam, practise chapter question banks with instant feedback, flip flashcards, read comparison review sheets and retry saved mistakes. Arabic interface with English questions, in deep green with a coral accent, like a quiz app or test bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0b1a14);--card:light-dark(#ffffff,#12261d);--ink:light-dark(#10241b,#e7f1ea);--mute:light-dark(#55695e,#9db5a7);--line:light-dark(#d9e4dc,#244234);--deep:light-dark(#0f3d2e,#0f3d2e);--mint:light-dark(#d6efe0,#1b3a2c);--acc:light-dark(#e8553a,#ff7a5c);--ok:light-dark(#1d8a4e,#4cd38a);--bad:light-dark(#c8352a,#ff7a6e);--okbg:light-dark(#e3f6ea,#143a25);--badbg:light-dark(#fde8e5,#3d1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#fff;border:0;font-weight:600}.btn2{background:var(--deep);color:#fff;border:0;font-weight:600}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#f1fbf5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:18px 0}
+header h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0;flex:1 1 280px}
+header h1 small{display:block;font-size:15px;font-weight:400;opacity:.8;margin-top:6px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-block:14px 0;width:100%}
+nav button{flex:none;background:transparent;color:#cfe8da;border:0;border-radius:12px 12px 0 0;padding:10px 16px;font-weight:500}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <h1>فاينل الأحياء<small>بنك أسئلة كامل من الشباتر 1 إلى 10 · محاكي اختبار 40 سؤال · مراجعة سريعة</small><small>للاستفسارات: <a href="tel:+966501957818" style="color:#fff;direction:ltr;unicode-bidi:isolate;display:inline-block">+966 50 195 7818</a></small></h1>
+    <nav id="nav">
+      <button data-v="home">الرئيسية</button>
+      <button data-v="exam">محاكي الاختبار</button>
+      <button data-v="practice">بنك الأسئلة</button>
+      <button data-v="review">المراجعة السريعة</button>
+      <button data-v="cards">بطاقات المصطلحات</button>
+      <button data-v="mistakes">أخطائي</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:22px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+h2{font-size:clamp(22px,3.5vw,30px);line-height:1.15;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 8px}
+.mute{color:var(--mute)}
+.big{font-size:clamp(34px,7vw,56px);font-weight:700;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{border-radius:999px;padding:6px 14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tag{display:inline-block;font-size:13px;background:var(--mint);border-radius:999px;padding:2px 10px}
+.bar{height:10px;background:var(--mint);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.q{font-size:18px;font-weight:600;line-height:1.5;margin:10px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;direction:ltr;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;font-size:16px;line-height:1.45;border-width:2px}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--mint);display:grid;place-items:center;font-size:14px}
+.opt.sel{border-color:var(--deep);background:var(--mint)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--mint);direction:ltr;text-align:left}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.qgrid button{padding:0;font-weight:600}
+.qgrid .ans{background:var(--deep);color:#fff;border-color:var(--deep)}
+.qgrid .cur{outline:3px solid var(--acc)}
+.qgrid .flg{box-shadow:inset 0 -5px 0 var(--acc)}
+.qgrid .w{background:var(--bad);color:#fff;border-color:var(--bad)}.qgrid .r{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.timer{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.timer.low{color:var(--bad)}
+.layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 280px}}
+.hero{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.heroL{background:var(--deep);color:#eefaf3;border-radius:22px;padding:26px}
+.heroL h2{font-size:clamp(26px,4.5vw,40px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.stats div{background:rgba(255,255,255,.08);border-radius:14px;padding:14px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.plan li{margin-bottom:8px}
+.fc{min-height:230px;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:600;padding:28px;cursor:pointer;border-width:2px;width:100%;border-radius:20px;background:var(--card)}
+.fc.back{background:var(--mint);font-size:18px;font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:15px;direction:ltr;text-align:left}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th{background:var(--mint)}
+.rv section{margin-bottom:26px}
+.rv ul{direction:ltr;text-align:left;padding-left:22px;padding-right:0}
+.links{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.links a{flex:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.dlg .card{max-width:420px}
+.mitem{border-bottom:1px solid var(--line);padding:14px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-left:8em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main class="wrap" id="app"><p class="mute">جاري التحميل…</p></main>
+<div id="dlg"></div>
+<style>
+footer{background:var(--deep);color:#eefaf3}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:22px}
+footer a{color:#fff;font-weight:700;font-size:20px;text-decoration:none;direction:ltr;unicode-bidi:isolate;background:var(--acc);padding:8px 18px;border-radius:12px;display:inline-block}
+</style>
+<footer><div class="wrap"><span>للاستفسارات تواصل معي:</span><a href="tel:+966501957818">+966 50 195 7818</a></div></footer>
+
+<template id="reviewTpl">
+<div class="rv">
+<h2>المراجعة السريعة</h2>
+<p class="mute">أهم المقارنات والقوائم اللي تجي منها أسئلة الاختيار — اقرأها قبل الاختبار بساعة.</p>
+<div class="links">
+<a href="#r1">Ch 1</a><a href="#r23">Ch 2–3</a><a href="#r4">Ch 4</a><a href="#r5">Ch 5</a><a href="#r6">Ch 6</a><a href="#r7">Ch 7</a><a href="#r8">Ch 8</a><a href="#r910">Ch 9–10</a>
+</div>
+
+<section id="r1" class="card"><h3>Ch 1 · Biology Today</h3>
+<table class="stack"><thead><tr><th>Property of life</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Order</td><td>Complex but ordered organization</td></tr>
+<tr><td>Regulation</td><td>Adjust internal environment within limits</td></tr>
+<tr><td>Growth &amp; development</td><td>Controlled by information in DNA</td></tr>
+<tr><td>Energy processing</td><td>Take in energy and use it for life's activities</td></tr>
+<tr><td>Response to environment</td><td>Respond to external stimuli</td></tr>
+<tr><td>Reproduction</td><td>Reproduce their own kind</td></tr>
+<tr><td>Evolution</td><td>Populations change over time</td></tr>
+</tbody></table>
+<ul>
+<li><b>3 Domains:</b> Bacteria, Archaea (prokaryotes) · Eukarya → Plantae (photosynthesis), Fungi (decomposers), Animalia (ingestion), Protists (catch-all; amoeba, seaweeds).</li>
+<li><b>5 themes:</b> Evolution · Structure/Function · Information flow · Energy transformations · Interconnections within systems.</li>
+<li>Energy <b>flows</b> (enters as light, exits as heat); matter/nutrients are <b>recycled</b>.</li>
+<li>Levels (big → small): Biosphere → Ecosystem → Community → Population → Organism → Organ system/Organ → Tissue → Cell → Organelle → Molecule/Atom.</li>
+<li>Cell = smallest unit that shows all characteristics of life. Emergent properties appear as complexity increases.</li>
+<li>Genome = entire genetic info (human ≈ 3 billion letters). DNA letters: A, G, C, T.</li>
+</ul></section>
+
+<section id="r23" class="card"><h3>Ch 2–3 · Chemistry &amp; molecules of life</h3>
+<ul>
+<li>25 essential elements; <b>O, C, H, N ≈ 96%</b> (O = 65%). Ca bones/teeth, P in DNA. Trace (below 0.01%): iodine (goiter), fluorine (teeth).</li>
+<li>Water: polar (O slightly −, H slightly +), hydrogen bonds between molecules → cohesion (trees, surface tension), ice floats (less dense, insulates), versatile solvent.</li>
+<li>Acid releases H⁺, base accepts H⁺; pH 0–14, 7 neutral; buffers minimize pH change; CO₂ + H₂O → carbonic acid (ocean acidification).</li>
+<li>Dehydration reaction: links monomers, removes H₂O. Hydrolysis: breaks polymers, adds H₂O.</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Macromolecule</th><th>Monomer</th><th>Examples</th><th>Key facts</th></tr></thead><tbody>
+<tr><td>Carbohydrates</td><td>Monosaccharide</td><td>Glucose, fructose (isomers); lactose = glucose+galactose; maltose = 2 glucose; sucrose (table sugar)</td><td>Starch (plant storage), glycogen (animal storage), cellulose (plant walls, most abundant organic compound, animals can't digest)</td></tr>
+<tr><td>Lipids</td><td>Not true polymers</td><td>Fats (glycerol + 3 fatty acids), steroids</td><td>Hydrophobic; saturated = max H, solid; unsaturated = double bonds, liquid; hydrogenation → trans fats; steroids = 4 fused rings, cholesterol</td></tr>
+<tr><td>Proteins</td><td>Amino acid (20 kinds)</td><td>Enzymes, structural, storage, contractile, transport</td><td>Over 50% dry weight; peptide bonds; shape = function; sickle-cell = one amino acid change; heat/pH unravel</td></tr>
+<tr><td>Nucleic acids</td><td>Nucleotide (sugar + phosphate + base)</td><td>DNA, RNA</td><td>A–T, G–C; sugar-phosphate backbone</td></tr>
+</tbody></table></div>
+<table class="stack"><thead><tr><th></th><th>DNA</th><th>RNA</th></tr></thead><tbody>
+<tr><td>Sugar</td><td>Deoxyribose</td><td>Ribose</td></tr>
+<tr><td>Bases</td><td>A, G, C, T</td><td>A, G, C, U (uracil)</td></tr>
+<tr><td>Strands</td><td>Double helix</td><td>Usually single</td></tr>
+</tbody></table></section>
+
+<section id="r4" class="card"><h3>Ch 4 · Tour of the cell + tissues</h3>
+<table class="stack"><thead><tr><th></th><th>Prokaryotic</th><th>Eukaryotic</th></tr></thead><tbody>
+<tr><td>Examples</td><td>Bacteria, Archaea</td><td>Protists, plants, fungi, animals</td></tr>
+<tr><td>DNA</td><td>Nucleoid (no membrane)</td><td>Nucleus (double membrane)</td></tr>
+<tr><td>Size / age</td><td>Smaller, simpler, older</td><td>Larger, organelles</td></tr>
+<tr><td>Extras</td><td>Cell wall, pili, flagella</td><td>Membrane-enclosed organelles</td></tr>
+<tr><td>Both have</td><td colspan="2">Plasma membrane, cytosol, chromosomes (DNA), ribosomes</td></tr>
+</tbody></table>
+<ul>
+<li>Plant only: chloroplasts, central vacuole, cell wall. Animal only: lysosomes, centrioles.</li>
+<li>Membrane: phospholipid bilayer (hydrophilic head, hydrophobic tails) = <b>fluid mosaic</b>.</li>
+<li>Nucleus = control center; nucleolus makes ribosome parts; DNA → mRNA → ribosome → protein.</li>
+<li>Endomembrane system: nuclear envelope, ER, Golgi, lysosomes, vacuoles (NOT mitochondria/chloroplasts).</li>
+<li>Rough ER = proteins (ribosomes). Smooth ER = lipids/steroids, detox drugs in liver. Golgi = receives, refines, stores, distributes.</li>
+<li>Mitochondria: cellular respiration → ATP; cristae increase area. Chloroplast: photosynthesis; grana trap light. Both have own circular DNA.</li>
+<li>Cytoskeleton: microtubules (hollow), intermediate filaments &amp; microfilaments (thin, solid). Flagella: whip-like, sperm. Cilia: short, many, trachea.</li>
+</ul>
+<table class="stack"><thead><tr><th>Animal tissue</th><th>Key point</th></tr></thead><tbody>
+<tr><td>Epithelial</td><td>Covers body, lines organs (skin = many layers; capillaries = single thin layer)</td></tr>
+<tr><td>Connective</td><td>Cells in extracellular matrix; support &amp; join (loose, fibrous, cartilage, bone, adipose, blood)</td></tr>
+<tr><td>Muscle</td><td>Most abundant; skeletal (voluntary, tendons), smooth (involuntary, intestines), cardiac (involuntary, heart only)</td></tr>
+<tr><td>Nervous</td><td>Neurons; communication</td></tr>
+</tbody></table>
+<ul><li>Plant organs: roots (anchor, absorb, store), stems (support), leaves (photosynthesis; blade + petiole).</li>
+<li>Plant tissue systems: dermal (protection, cuticle stops water loss), vascular (xylem = water up; phloem = sugars), ground (bulk; photosynthesis, storage, support).</li></ul></section>
+
+<section id="r5" class="card"><h3>Ch 5 · The working cell</h3>
+<table class="stack"><thead><tr><th>Transport</th><th>Energy?</th><th>Direction</th></tr></thead><tbody>
+<tr><td>Diffusion</td><td>No (passive)</td><td>High → low concentration</td></tr>
+<tr><td>Facilitated diffusion</td><td>No (passive)</td><td>High → low, through proteins</td></tr>
+<tr><td>Osmosis</td><td>No (passive)</td><td>Water across selectively permeable membrane</td></tr>
+<tr><td>Active transport</td><td>Yes (ATP)</td><td>Against gradient (low → high)</td></tr>
+<tr><td>Exocytosis / Endocytosis</td><td>—</td><td>Out via vesicles / In (phagocytosis = cell eating)</td></tr>
+</tbody></table>
+<table class="stack"><thead><tr><th>Solution</th><th>Animal cell</th><th>Plant cell</th></tr></thead><tbody>
+<tr><td>Isotonic</td><td>Normal</td><td>Flaccid (wilts)</td></tr>
+<tr><td>Hypotonic</td><td>Lyses (bursts)</td><td>Turgid (normal, healthiest)</td></tr>
+<tr><td>Hypertonic</td><td>Shrivels</td><td>Shrivels (membrane pulls from wall)</td></tr>
+</tbody></table>
+<ul>
+<li>Enzymes: proteins, speed reactions, not consumed; substrate binds active site; <b>induced fit</b>; names end in -ase. Inhibitors: substrate imposter (blocks active site) or bind elsewhere (change shape). Penicillin, ibuprofen.</li>
+<li>Kinetic = motion; potential = stored (location/structure); energy can't be created or destroyed. Calorie = 1 g water by 1°C; food Calorie = 1,000 cal.</li>
+<li>ATP = adenosine + 3 phosphates → ADP + P releases energy.</li>
+</ul>
+<table class="stack"><thead><tr><th>Stage</th><th>Where</th><th>Output</th></tr></thead><tbody>
+<tr><td>Glycolysis</td><td>Cytoplasm</td><td>Glucose → 2 pyruvic acid; uses 2 ATP, makes 4 (net 2); NADH</td></tr>
+<tr><td>Citric acid (Krebs) cycle</td><td>Mitochondrial fluid (matrix)</td><td>CO₂ released, NADH, small ATP</td></tr>
+<tr><td>Electron transport chain</td><td>Inner mitochondrial membrane</td><td>Most ATP; O₂ + electrons + H⁺ → water</td></tr>
+<tr><td>Lactic acid fermentation</td><td>Muscle (no O₂)</td><td>Lactic acid; regenerates NAD⁺; lactic acid → liver</td></tr>
+<tr><td>Alcoholic fermentation</td><td>Yeast</td><td>Ethyl alcohol + CO₂ (bread rises)</td></tr>
+<tr><td>Light reactions</td><td>Thylakoid membranes</td><td>ATP + NADPH; water split → O₂</td></tr>
+<tr><td>Calvin cycle</td><td>Stroma</td><td>Sugar from CO₂ (uses ATP + NADPH); carbon fixation</td></tr>
+</tbody></table></section>
+
+<section id="r6" class="card"><h3>Ch 6 · Nutrition &amp; digestion</h3>
+<ul>
+<li>Ingestion → Digestion → Absorption → Elimination.</li>
+<li>Canal (9 m): mouth → pharynx → esophagus → stomach → small intestine → large intestine (colon, rectum) → anus. Accessory: salivary glands, pancreas, liver, gallbladder.</li>
+<li>Amylase = carbs (starts in mouth) · Pepsin = protein (stomach) · Lipase = fat.</li>
+<li>Epiglottis closes trachea when swallowing. Esophagus moves food by peristalsis.</li>
+<li>Gastric juice = HCl + pepsin + mucus → chyme. Lining replaced every ~3 days. Ulcers: <i>H. pylori</i>.</li>
+<li>Small intestine: longest; main digestion + absorption; duodenum = first 25 cm; villi + microvilli = surface area.</li>
+<li>Pancreatic juice neutralizes acid + enzymes. Bile: made by liver, stored in gallbladder, breaks fat into droplets.</li>
+<li>Large intestine 1.5 m, wider; colon absorbs water; E. coli makes vitamins B &amp; K; appendix (white blood cells); rectum last 15 cm, 2 sphincters.</li>
+<li>8 essential amino acids · 13 vitamins (organic) · 21 minerals (inorganic; low Ca → osteoporosis; high Na → high blood pressure).</li>
+<li>Plants: 17 essential elements = 9 macro + 8 micro. N in proteins, nucleic acids, ATP, chlorophyll.</li>
+<li>Bacteria: nitrogen-fixing (N₂ → NH₄⁺), ammonifying (decompose organic matter → NH₄⁺), nitrifying (NH₄⁺ → NO₃⁻). Legumes have root nodules.</li>
+<li>Xylem sap pulled up by transpiration; phloem sap (sucrose) source → sink by pressure flow.</li>
+</ul></section>
+
+<section id="r7" class="card"><h3>Ch 7 · Circulation &amp; respiration</h3>
+<table class="stack"><thead><tr><th>System</th><th>Who</th></tr></thead><tbody>
+<tr><td>Open circulation</td><td>Molluscs, arthropods</td></tr>
+<tr><td>Single circulation</td><td>Bony fish, rays, sharks</td></tr>
+<tr><td>Double circulation</td><td>Amphibians, reptiles (incl. birds), mammals</td></tr>
+</tbody></table>
+<ul>
+<li>Pulmonary circuit = heart ↔ lungs; systemic = heart ↔ body. 4 chambers prevent mixing.</li>
+<li>Systole = contraction, diastole = relaxation. Heart rate 60–100. BP 120/80 (systolic/diastolic); hypertension above 140/90.</li>
+<li>SA node (pacemaker) in wall of right atrium.</li>
+<li>Arteries away from heart; veins toward (low pressure, valves); capillaries = exchange (thin, leaky).</li>
+<li>Blood ≈ 5 L: plasma 55%, cells 45%. RBC: hemoglobin (iron), disk, no nucleus. WBC: nucleus, larger, fewer, fight infection. Platelets: clotting, fibrinogen → fibrin.</li>
+<li>EPO from kidneys → more RBC (blood doping). Hemophilia = clotting factor gene. Atherosclerosis = plaque.</li>
+<li>Respiratory surface: single cell layer, thin, moist. Skin (leech, earthworm, frog), gills (fish, lobster, sea slug), tracheae (insects), lungs (terrestrial vertebrates).</li>
+<li>Air path: nostrils → nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → alveoli.</li>
+<li>Inhale: ribs up, diaphragm contracts (down) → negative pressure. 10–14 breaths/min; brainstem senses rising CO₂.</li>
+<li>Hemoglobin: 4 polypeptides, iron; CO binds tighter than O₂. Smoking → COPD.</li>
+</ul></section>
+
+<section id="r8" class="card"><h3>Ch 8 · Homeostasis</h3>
+<ul>
+<li>Exchange systems: digestive, respiratory, urinary; circulatory connects them.</li>
+<li>Homeostasis = steady internal state (interstitial fluid).</li>
+<li>Endotherms (mammals, birds) = own metabolism. Ectotherms (most invertebrates, fish, amphibians, nonbird reptiles) = heat from surroundings.</li>
+<li>Too cold: vessels constrict, shiver, metabolic rate up. Too hot: vessels dilate, sweat. Set point ≈ 37°C.</li>
+<li>Osmoregulation = control of gain/loss of water and solutes.</li>
+<li>Kidney → ureter → bladder (stores urine) → urethra. Nephron = functional unit.</li>
+<li>Nephron: Filtration → Reabsorption → Secretion → Excretion.</li>
+<li>Glucose in urine → diabetes; drugs and pregnancy hormone detected in urine.</li>
+</ul></section>
+
+<section id="r910" class="card"><h3>Ch 9–10 · Reproduction &amp; inheritance</h3>
+<ul>
+<li>Cell cycle = Interphase (G1 → S [DNA copied] → G2) + mitotic phase (mitosis + cytokinesis).</li>
+<li>Sister chromatids joined at centromere. DNA wrapped on histones = nucleosome.</li>
+<li>Human: 46 chromosomes (2n), gametes 23 (n); 22 autosome pairs + XX/XY.</li>
+</ul>
+<table class="stack"><thead><tr><th></th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody>
+<tr><td>Divisions</td><td>1</td><td>2</td></tr>
+<tr><td>Daughter cells</td><td>2 diploid</td><td>4 haploid</td></tr>
+<tr><td>Genetics</td><td>Identical to parent</td><td>Different (crossing over in prophase I)</td></tr>
+<tr><td>Separates</td><td>Sister chromatids</td><td>Meiosis I: homologs · Meiosis II: sister chromatids</td></tr>
+</tbody></table>
+<table class="stack"><thead><tr><th></th><th>Spermatogenesis</th><th>Oogenesis</th></tr></thead><tbody>
+<tr><td>Where</td><td>Seminiferous tubules (mature in epididymis)</td><td>Ovary follicles</td></tr>
+<tr><td>When</td><td>Daily, puberty → old age</td><td>Primary oocytes made before birth</td></tr>
+<tr><td>Gametes per cell</td><td>4</td><td>1 (+ polar bodies)</td></tr>
+<tr><td>Gamete</td><td>Small, flagellum, few nutrients</td><td>Large, not self-propelled, many nutrients</td></tr>
+</tbody></table>
+<ul>
+<li>Asexual: fission, budding, fragmentation/regeneration. Hermaphrodite = both systems.</li>
+<li>Scrotum keeps testes ~2°C cooler. Fertilization in oviduct; embryo implants in endometrium; corpus luteum secretes hormones.</li>
+<li>Sperm: head (nucleus + acrosome enzymes), midpiece (mitochondria, fructose), flagellum.</li>
+<li>Cleavage (no size change) → blastocyst (inner cell mass = stem cells; outer layer → placenta) → gastrulation (~day 9).</li>
+<li>Ectoderm = nervous system + epidermis · Endoderm = digestive lining, liver, pancreas, thyroid · Mesoderm = heart, kidneys, muscles.</li>
+<li>Flower: sepals, petals; stamen (anther + filament); carpel (stigma, style, ovary, ovule). Ovule → seed, ovary → fruit.</li>
+<li>Sporophyte (2n) → meiosis → spores → gametophyte (n) → gametes by mitosis. Pollen = male gametophyte; embryo sac = female. Double fertilization → zygote (2n) + endosperm (3n).</li>
+<li>Character (flower color) vs trait (purple). P → F1 (hybrids) → F2. Homozygous (PP/pp) vs heterozygous (Pp). Phenotype = appearance; genotype = genes.</li>
+<li>Pp × Pp → 3:1 phenotype, 1:2:1 genotype. Dd × Dd → ¼ affected (dd).</li>
+<li>Dominant: freckles, widow's peak, free earlobe. Dominant ≠ common or normal.</li>
+<li>ABO: 3 alleles, 6 genotypes, 4 phenotypes; IA and IB codominant, both dominant over i; O = ii.</li>
+<li>XY male, XX female; sperm 22+X or 22+Y; most sex-linked genes on X.</li>
+</ul></section>
+</div>
+</template>
+
+<script>
+{
+const TF=["True","False"];
+const CH={c1:"Ch 1 · Biology Today",c23:"Ch 2–3 · Chemistry & Molecules",c4:"Ch 4 · Tour of the Cell",c5:"Ch 5 · The Working Cell",c6:"Ch 6 · Nutrition & Digestion",c7:"Ch 7 · Circulation & Respiration",c8:"Ch 8 · Homeostasis",c910:"Ch 9–10 · Reproduction & Inheritance"};
+const W={c1:3,c23:7,c4:6,c5:6,c6:5,c7:5,c8:2,c910:6};
+const RAW=[
+// ---------- CH 1 ----------
+["c1","Biology is the scientific study of:",["Life","Matter and energy","Chemical reactions only","The Earth's crust"],0],
+["c1","The ability of an organism to adjust its internal environment and keep it within appropriate limits is called:",["Order","Regulation","Evolution","Reproduction"],1,"Regulation = keeping internal conditions within limits."],
+["c1","Information carried by DNA controls the pattern of:",["Energy processing","Growth and development","Evolution","Response to the environment"],1],
+["c1","Organisms taking in energy and using it to perform all of life's activities describes:",["Energy processing","Regulation","Order","Reproduction"],0],
+["c1","The capacity of a population to change over time is:",["Reproduction","Evolution","Regulation","Development"],1],
+["c1","All living things exhibit complex but ordered organization. This property is:",["Order","Regulation","Response","Growth"],0],
+["c1","Taxonomy is the branch of biology that:",["Studies energy flow in ecosystems","Names and classifies species into a hierarchy","Studies the structure of cells","Studies heredity"],1],
+["c1","A species is a group of organisms that live in the same place and time and:",["Look exactly the same","Have the potential to interbreed and produce healthy offspring","Eat the same food","Belong to the same domain"],1],
+["c1","The three domains of life are:",["Plantae, Fungi, Animalia","Bacteria, Archaea, Eukarya","Bacteria, Protists, Eukarya","Archaea, Fungi, Animalia"],1],
+["c1","Which domains contain prokaryotic cells?",["Eukarya only","Bacteria and Archaea","Archaea and Eukarya","All three domains"],1],
+["c1","Which kingdom is mostly made of decomposers that digest dead organisms and organic wastes?",["Plantae","Animalia","Fungi","Protists"],2],
+["c1","Animals obtain food by:",["Photosynthesis","Decomposing dead matter","Ingesting and digesting other organisms","Absorbing sunlight"],2],
+["c1","Plants obtain their food by:",["Ingestion","Photosynthesis","Decomposition","Fermentation"],1],
+["c1","Eukaryotes that do not fit into plants, fungi or animals are grouped as:",["Archaea","Bacteria","Protists","Viruses"],2],
+["c1","Seaweeds are an example of:",["Multicellular protists","Fungi","Plants","Bacteria"],0,"Protists are mostly single-celled (amoeba) but include multicellular forms like seaweeds."],
+["c1","Most protists are single-celled, such as amoebas.","TF",0],
+["c1","Scientists fully agree on how to organize protists into multiple kingdoms.","TF",1,"They do NOT yet agree."],
+["c1","Which theme explains both the unity and diversity of life?",["Energy transformations","Evolution","Information flow","Structure/function"],1],
+["c1","The many tiny sacs in the lungs that give a huge surface area for gas exchange illustrate which theme?",["Evolution","Structure/Function","Information flow","Interconnections"],1],
+["c1","The shape of red blood cells giving a large surface area for oxygen diffusion is an example of structure/function at the:",["Organ level","Cellular level","Population level","Ecosystem level"],1],
+["c1","The four chemical building blocks of DNA are abbreviated:",["A, U, C, G","A, G, C, T","A, B, C, D","G, C, U, T"],1],
+["c1","Heredity units of information consisting of specific sequences of DNA are:",["Proteins","Genes","Ribosomes","Cells"],1],
+["c1","The entire set of genetic information that an organism inherits is its:",["Gene","Genome","Chromosome","Protein"],1],
+["c1","The human genome is about how many chemical letters long?",["3 million","3 billion","30 billion","300"],1],
+["c1","Within your body, genes provide instructions for building:",["Proteins","Carbohydrates","Water","Minerals"],0],
+["c1","Organisms that capture sunlight energy and store it in chemical bonds of sugars are:",["Consumers","Producers","Decomposers","Parasites"],1],
+["c1","Energy enters an ecosystem as light and exits as:",["Chemical energy","Heat","Nutrients","Matter"],1],
+["c1","Within an ecosystem, nutrients are recycled but energy flows through.","TF",0],
+["c1","The smallest unit that can display all the characteristics of life is the:",["Atom","Organelle","Cell","Tissue"],2],
+["c1","A group of interacting individuals of ONE species living in an area is a:",["Community","Population","Ecosystem","Biosphere"],1],
+["c1","All the organisms in an ecosystem make up a:",["Population","Community","Biosphere","Organ system"],1],
+["c1","All living organisms AND non-living things in a particular area form a(n):",["Community","Population","Ecosystem","Organism"],2],
+["c1","A group of similar cells performing a specific function is a(n):",["Organ","Tissue","Organelle","Organ system"],1],
+["c1","Functional components of cells, such as the nucleus, are called:",["Tissues","Organelles","Molecules","Organs"],1],
+["c1","Which order is from LARGEST to smallest?",["Population → Community → Ecosystem","Biosphere → Ecosystem → Community → Population","Organism → Population → Tissue","Cell → Tissue → Organelle"],1],
+["c1","Novel properties that appear at each new level because of the arrangement and interaction of parts are called:",["Emergent properties","Hereditary properties","Genetic properties","Evolutionary traits"],0],
+["c1","The circulatory system (heart and blood vessels) is an example of an:",["Organ system","Tissue","Organelle","Community"],0],
+// ---------- CH 2-3 ----------
+["c23","How many naturally occurring elements are essential to people?",["4","11","25","92"],2],
+["c23","Which four elements make up about 96% of the human body's weight?",["O, C, H, N","C, Ca, P, K","O, Na, Cl, C","H, He, Li, C"],0],
+["c23","The most abundant element in the human body by weight is:",["Carbon","Hydrogen","Oxygen","Nitrogen"],2,"Oxygen ≈ 65%."],
+["c23","Which element is important for building strong bones and teeth?",["Iodine","Calcium","Sodium","Sulfur"],1],
+["c23","Phosphorus is a component of:",["DNA","Cellulose","Water","Methane"],0],
+["c23","Iodine deficiency causes the thyroid gland to enlarge, a condition called:",["Anemia","Goiter","Osteoporosis","Diabetes"],1],
+["c23","Elements required in only very small amounts (less than 0.01%) but essential for life are:",["Trace elements","Major elements","Isotopes","Compounds"],0],
+["c23","Fluoride added to dental products and water helps maintain healthy bones and teeth.","TF",0],
+["c23","Which of the following is an INORGANIC biological molecule?",["Protein","Water","Lipid","Nucleic acid"],1],
+["c23","Your cells are composed of about what percentage of water?",["10–20%","30–40%","70–95%","100%"],2],
+["c23","In a water molecule, the oxygen end has a slight ___ charge.",["Positive","Negative","Neutral","Double positive"],1],
+["c23","Water molecules are attracted to neighboring water molecules by:",["Ionic bonds","Hydrogen bonds","Peptide bonds","Nonpolar covalent bonds"],1],
+["c23","Within ONE water molecule, hydrogen atoms are joined to oxygen by:",["Hydrogen bonds","Single covalent bonds","Ionic bonds","Peptide bonds"],1],
+["c23","The tendency of molecules of the same kind to stick together is:",["Adhesion","Cohesion","Polarity","Hydrolysis"],1],
+["c23","Trees depend on which property of water to transport water from roots to leaves?",["Cohesion","Ice floating","High pH","Hydrophobicity"],0],
+["c23","A raft spider walking on water is possible because of water's high:",["Density","Surface tension","Acidity","Temperature"],1],
+["c23","Ice floats because:",["It is denser than liquid water","It is less dense than liquid water","It contains air","It has no hydrogen bonds"],1,"Stable hydrogen bonds hold molecules apart in ice."],
+["c23","Floating ice helps life on Earth by:",["Making water acidic","Acting as an insulating blanket over liquid water","Increasing oxygen","Dissolving salts"],1],
+["c23","In a solution, the dissolving agent is the ___ and the dissolved substance is the ___.",["solute, solvent","solvent, solute","acid, base","base, acid"],1],
+["c23","A solution in which water is the solvent is called a(n):",["Aqueous solution","Organic solution","Buffer","Polymer"],0],
+["c23","An acid is a compound that:",["Accepts H+","Releases H+ to a solution","Releases OH- only","Has pH above 7"],1],
+["c23","A base is a compound that:",["Releases H+","Accepts H+ and removes them from solution","Lowers pH","Is always a gas"],1],
+["c23","The pH scale ranges from:",["0 to 7","0 to 14","1 to 10","7 to 14"],1],
+["c23","A solution with pH 2 (like lemon juice) is:",["Strongly basic","Neutral","Acidic","Slightly basic"],2],
+["c23","Pure water has a pH of:",["0","7","10","14"],1],
+["c23","Substances that minimize changes in pH are called:",["Acids","Bases","Buffers","Solvents"],2],
+["c23","When CO2 dissolves in seawater it forms ___, which lowers ocean pH.",["Carbonic acid","Ammonia","Glucose","Sodium hydroxide"],0],
+["c23","Lactose intolerance can be addressed by consuming ___ pills with food.",["Lipase","Lactase","Amylase","Pepsin"],1],
+["c23","In lactose intolerance, lactose is broken down by bacteria in the:",["Mouth","Stomach","Large intestine","Liver"],2],
+["c23","Organic compounds are molecules based on:",["Oxygen","Carbon","Nitrogen","Water"],1],
+["c23","How many covalent bonds can a carbon atom form?",["1","2","3","4"],3],
+["c23","Carbon skeletons can vary in:",["Length","Branching","Double bond location and rings","All of these"],3],
+["c23","One of the simplest organic compounds, abundant in natural gas, is:",["Octane","Methane (CH4)","Glucose","Ethanol"],1],
+["c23","Groups of atoms in organic compounds that are directly involved in chemical reactions are:",["Monomers","Functional groups","Isomers","Polymers"],1],
+["c23","-OH is the ___ group and -COOH is the ___ group.",["carboxyl, hydroxyl","hydroxyl, carboxyl","amino, carboxyl","hydroxyl, amino"],1],
+["c23","Polymers are made by stringing together smaller molecules called:",["Isomers","Monomers","Ions","Atoms"],1],
+["c23","A dehydration reaction:",["Breaks polymers and adds water","Links monomers and removes a water molecule","Adds hydrogen to fats","Releases oxygen"],1],
+["c23","Hydrolysis:",["Links monomers by removing water","Breaks bonds between monomers by adding water","Forms peptide bonds","Builds DNA"],1],
+["c23","Digestion of macromolecules into monomers happens by:",["Dehydration","Hydrolysis","Hydrogenation","Photosynthesis"],1],
+["c23","The monomers of carbohydrates are:",["Amino acids","Nucleotides","Monosaccharides","Fatty acids"],2],
+["c23","Glucose and fructose (both C6H12O6) are:",["Polymers","Isomers","Disaccharides","Lipids"],1,"Isomers = same formula, different structure."],
+["c23","The main fuel for cellular work is:",["Glucose","Cellulose","Cholesterol","DNA"],0],
+["c23","Lactose (milk sugar) is made from:",["Glucose + fructose","Glucose + galactose","Two glucose","Glucose + sucrose"],1],
+["c23","Maltose consists of:",["Two glucose monomers","Glucose + galactose","Glucose + fructose","Three glucose"],0],
+["c23","The main carbohydrate in plant sap and table sugar is:",["Lactose","Maltose","Sucrose","Glycogen"],2],
+["c23","Plant cells store energy as:",["Glycogen","Starch","Cellulose","Fat only"],1],
+["c23","Animal cells store energy as:",["Starch","Cellulose","Glycogen","Sucrose"],2],
+["c23","The most abundant organic compound on Earth, which no animal enzyme can break, is:",["Starch","Glycogen","Cellulose","Protein"],2],
+["c23","Lipids are:",["Hydrophilic","Hydrophobic","True polymers of repeating monomers","Made of amino acids"],1],
+["c23","A typical fat (triglyceride) consists of:",["Glycerol + three fatty acids","Glucose + three amino acids","Four fused rings","Two glucose molecules"],0],
+["c23","Which is NOT a function of fats in the human body?",["Energy storage","Cushioning","Insulation","Carrying genetic information"],3],
+["c23","A saturated fatty acid:",["Has double bonds and is liquid","Has the maximum number of hydrogens and is solid at room temperature","Is found mostly in fish oils","Has fewer hydrogens"],1],
+["c23","Most plant and fish fats are:",["Saturated and solid","Unsaturated and liquid at room temperature","Steroids","Trans fats"],1],
+["c23","Hydrogenation converts unsaturated fats to saturated fats and can create unhealthy:",["Omega-3 fats","Trans fats","Steroids","Phospholipids"],1],
+["c23","Steroids have a carbon skeleton made of:",["Three fatty acids","Four fused rings","A long chain of glucose","Nucleotides"],1],
+["c23","The 'base steroid' that is a key component of cell membranes and from which estrogen and testosterone are made is:",["Cholesterol","Glycogen","Cellulose","Lactose"],0],
+["c23","Synthetic anabolic steroids are variants of:",["Estrogen","Testosterone","Insulin","Glucose"],1],
+["c23","Proteins account for more than ___ of the dry weight of most cells.",["10%","25%","50%","90%"],2],
+["c23","Proteins that speed up (help) chemical reactions are:",["Structural proteins","Enzymes","Storage proteins","Contractile proteins"],1],
+["c23","Proteins that help movement are:",["Contractile proteins","Transport proteins","Storage proteins","Enzymes"],0],
+["c23","All proteins are built from a common set of how many amino acids?",["8","13","20","64"],2],
+["c23","Which part of an amino acid varies and gives it its special properties?",["Amino group","Carboxyl group","Hydrogen atom","Side chain (R group)"],3],
+["c23","The bond joining two amino acids is a:",["Hydrogen bond","Peptide bond","Glycosidic bond","Ionic bond"],1],
+["c23","What determines the three-dimensional shape of a protein?",["Its sugar content","Its amino acid sequence","Its fat content","The number of phosphates"],1],
+["c23","Sickle-cell disease is caused by:",["Lack of iron","Substitution of a single amino acid in hemoglobin","Too much glucose","A missing chromosome"],1],
+["c23","A change in temperature or pH can cause a protein to unravel and lose its function.","TF",0],
+["c23","The monomers of nucleic acids are:",["Amino acids","Nucleotides","Monosaccharides","Fatty acids"],1],
+["c23","Each nucleotide consists of:",["Glycerol, fatty acid, phosphate","A five-carbon sugar, a phosphate group, and a nitrogenous base","An amino group and carboxyl group","Glucose and fructose"],1],
+["c23","In DNA, adenine (A) pairs with:",["Guanine","Cytosine","Thymine","Uracil"],2],
+["c23","In DNA, guanine (G) pairs with:",["Cytosine","Adenine","Thymine","Uracil"],0],
+["c23","Bases on the two DNA strands are held together by:",["Peptide bonds","Hydrogen bonds","Ionic bonds","Disulfide bonds"],1],
+["c23","The sugar-phosphate backbone of DNA forms by covalent bonds between the sugar of one nucleotide and the ___ of the next.",["Base","Phosphate","Amino acid","Glycerol"],1],
+["c23","Which is TRUE of RNA compared with DNA?",["RNA has deoxyribose","RNA has uracil instead of thymine","RNA is always double-stranded","RNA has thymine"],1],
+["c23","DNA usually exists as a double helix, while RNA is usually single-stranded.","TF",0],
+["c23","A unit of inheritance in a specific stretch of DNA that programs the amino acid sequence of a polypeptide is a:",["Gene","Genome","Ribosome","Codon only"],0],
+["c23","DNA resides in the cell as one or more very long fibers called:",["Ribosomes","Chromosomes","Microtubules","Vacuoles"],1],
+// ---------- CH 4 ----------
+["c4","The cell theory states that:",["All cells have a nucleus","All living things are made of cells and all cells come from earlier cells","Cells can arise from non-living matter","Only animals are made of cells"],1],
+["c4","Prokaryotic cells include:",["Plants and animals","Bacteria and archaea","Fungi and protists","Animals only"],1],
+["c4","Which feature is found in BOTH prokaryotic and eukaryotic cells?",["Nucleus","Mitochondria","Ribosomes","Chloroplasts"],2,"All cells have: plasma membrane, cytosol, chromosomes, ribosomes."],
+["c4","The thick, jelly-like fluid inside all cells in which components are suspended is the:",["Cytosol","Nucleoid","Stroma","Matrix"],0],
+["c4","In a prokaryotic cell, DNA is coiled in a region not surrounded by membrane called the:",["Nucleus","Nucleoid","Nucleolus","Vacuole"],1],
+["c4","Compared with eukaryotic cells, prokaryotic cells are:",["Larger and newer","Smaller, simpler and older","Larger and more complex","The same size"],1],
+["c4","Short projections that help prokaryotes attach to surfaces are:",["Flagella","Pili","Cilia","Microvilli"],1],
+["c4","Which structures are found ONLY in plant cells?",["Mitochondria, ribosomes, nucleus","Chloroplasts, central vacuole, cell wall","Lysosomes, centrioles","Golgi, ER"],1],
+["c4","Which structures are found in animal cells but NOT in most plant cells?",["Lysosomes and centrioles","Cell wall and chloroplasts","Mitochondria","Ribosomes"],0],
+["c4","The plasma membrane is mainly composed of a:",["Cellulose layer","Phospholipid bilayer","Protein wall","Carbohydrate chain"],1],
+["c4","In a phospholipid, the phosphate head is ___ and the fatty acid tails are ___.",["hydrophobic, hydrophilic","hydrophilic, hydrophobic","both hydrophobic","both hydrophilic"],1],
+["c4","The plasma membrane is described as a 'fluid mosaic' because:",["It is liquid and made only of lipids","Molecules move freely and it contains a diversity of proteins","It is rigid and colorful","It contains DNA"],1],
+["c4","The plant cell wall is made from:",["Chitin","Collagen","Cellulose fibers","Phospholipids"],2],
+["c4","Which is NOT a function of the plant cell wall?",["Protect the cell","Maintain cell shape","Keep cells from absorbing too much water","Produce ATP"],3],
+["c4","Most animal cells secrete a sticky coat of collagen fibers called the:",["Cell wall","Extracellular matrix","Cuticle","Nuclear envelope"],1],
+["c4","The region between the nucleus and the plasma membrane is the:",["Cytoplasm","Nucleoid","Stroma","Matrix"],0],
+["c4","The control center of the eukaryotic cell is the:",["Mitochondrion","Nucleus","Golgi apparatus","Lysosome"],1],
+["c4","The nucleus is separated from the cytoplasm by a double membrane called the:",["Plasma membrane","Nuclear envelope","Cell wall","Cristae"],1],
+["c4","Long DNA molecules and associated proteins within the nucleus are called:",["Chromatin","Cytosol","Ribosomes","Cristae"],0],
+["c4","The site within the nucleus where ribosome components are made is the:",["Nucleoid","Nucleolus","Nuclear pore","Centriole"],1],
+["c4","The correct flow of genetic information is:",["Protein → RNA → DNA","DNA → RNA → protein","RNA → DNA → protein","DNA → protein → RNA"],1],
+["c4","mRNA leaves the nucleus through ___ and binds to a ___ in the cytoplasm.",["pores, ribosome","the cell wall, lysosome","vesicles, Golgi","channels, mitochondrion"],0],
+["c4","Which organelle is NOT part of the endomembrane system?",["Endoplasmic reticulum","Golgi apparatus","Mitochondrion","Lysosome"],2],
+["c4","The 'rough' in rough ER refers to:",["Folded membranes","Ribosomes studding its outer membrane","Its cellulose layer","Its DNA"],1],
+["c4","Ribosomes attached to the rough ER produce:",["Lipids","Proteins","Carbohydrates","ATP"],1],
+["c4","The smooth ER produces lipids, including steroids, and helps liver cells:",["Make proteins","Detoxify circulating drugs","Store DNA","Perform photosynthesis"],1],
+["c4","The organelle that receives, refines, stores and distributes chemical products of the cell is the:",["Golgi apparatus","Nucleolus","Ribosome","Central vacuole"],0],
+["c4","The Golgi apparatus consists of:",["A double membrane with cristae","A stack of membrane plates","Stacks of grana","Hollow protein tubes"],1],
+["c4","A membrane-enclosed sac of digestive enzymes found in animal cells is the:",["Lysosome","Vacuole","Chloroplast","Ribosome"],0],
+["c4","Lysosomes help sculpt tissues during embryonic development, such as forming fingers.","TF",0],
+["c4","The plant organelle that can account for more than half the volume of a mature plant cell is the:",["Nucleus","Central vacuole","Chloroplast","Golgi"],1],
+["c4","The stacks of disks in chloroplasts that trap light energy are called:",["Cristae","Grana","Matrix","Stroma"],1],
+["c4","The organelle in which cellular respiration takes place and ATP is produced is the:",["Chloroplast","Mitochondrion","Ribosome","Golgi"],1],
+["c4","The infoldings of the inner mitochondrial membrane are called:",["Grana","Cristae","Thylakoids","Villi"],1,"Cristae increase surface area for respiration reactions."],
+["c4","The thick fluid enclosed by the inner mitochondrial membrane is the:",["Stroma","Mitochondrial matrix","Cytosol","Plasma"],1],
+["c4","Mitochondria and chloroplasts are similar because each:",["Has a nucleus","Contains its own circular DNA and can reproduce by pinching in two","Lacks membranes","Is found only in plants"],1],
+["c4","The network of protein fibers that supports the cell and maintains its shape is the:",["Cytoskeleton","Cell wall","ER","Extracellular matrix"],0],
+["c4","Which cytoskeletal fibers are hollow tubes of protein?",["Microfilaments","Intermediate filaments","Microtubules","Collagen"],2],
+["c4","Eukaryotic flagella move cells by:",["Back-and-forth rowing","An undulating, whip-like motion","Crawling","Pinching"],1],
+["c4","Compared with flagella, cilia are:",["Longer and fewer","Shorter and more numerous","Only found on sperm","Made of cellulose"],1],
+["c4","Cilia lining the human trachea help:",["Digest food","Sweep mucus with debris out of the lungs","Pump blood","Produce sperm"],1],
+["c4","Some men with hereditary sterility also have respiratory problems because of defects in their:",["Ribosomes","Flagella and cilia","Lysosomes","Cell walls"],1],
+["c4","The study of the STRUCTURE of an organism's parts is ___ while the study of their FUNCTION is ___.",["physiology, anatomy","anatomy, physiology","ecology, genetics","taxonomy, anatomy"],1],
+["c4","The four main categories of animal tissue are:",["Epithelial, connective, muscle, nervous","Dermal, vascular, ground, nervous","Bone, blood, skin, brain","Xylem, phloem, muscle, nerve"],0],
+["c4","Tissue that covers the surface of the body and lines organs is:",["Connective","Epithelial","Muscle","Nervous"],1],
+["c4","Capillaries are lined by:",["Many tightly bound layers of cells","A single thin, leaky layer of epithelial cells","Cartilage","Smooth muscle only"],1],
+["c4","Skin contains many layers of tightly bound epithelial cells, which makes it a protective, waterproof barrier.","TF",0],
+["c4","Tissue with cells scattered throughout an extracellular matrix that supports and joins other tissues is:",["Epithelial","Connective","Nervous","Muscle"],1],
+["c4","Which of these is a type of connective tissue?",["Blood","Neuron","Skin epithelium","Cardiac muscle"],0,"Six types: loose, fibrous, cartilage, bone, adipose, blood."],
+["c4","The most abundant tissue in most animals is:",["Nervous tissue","Muscle tissue","Epithelial tissue","Connective tissue"],1],
+["c4","Muscle attached to bones by tendons that produces voluntary movement is:",["Smooth muscle","Cardiac muscle","Skeletal muscle","Nervous tissue"],2],
+["c4","Involuntary muscle in the walls of the intestines is:",["Skeletal","Smooth","Cardiac","Voluntary"],1],
+["c4","Cardiac muscle is involuntary and found only in the heart.","TF",0],
+["c4","The basic unit of nervous tissue is the:",["Nephron","Neuron","Alveolus","Villus"],1],
+["c4","Which plant organ anchors the plant, absorbs water and minerals, and stores food?",["Root","Stem","Leaf","Flower"],0],
+["c4","The stalk that joins a leaf to the stem is the:",["Blade","Petiole","Cuticle","Stoma"],1],
+["c4","The three plant tissue systems are:",["Epithelial, connective, nervous","Dermal, vascular, ground","Xylem, phloem, cuticle","Root, stem, leaf"],1],
+["c4","The waxy coating secreted by dermal cells that helps prevent water loss is the:",["Cuticle","Cell wall","Xylem","Petiole"],0],
+["c4","Xylem conveys ___ upward, while phloem transports ___.",["sugars, water","water and minerals, sugars","oxygen, CO2","proteins, lipids"],1],
+["c4","The tissue system that accounts for most of the bulk of a plant (photosynthesis, storage, support) is:",["Dermal","Vascular","Ground","Epidermal"],2],
+// ---------- CH 5 ----------
+["c5","The diffusion of a substance across a membrane WITHOUT energy input is:",["Active transport","Passive transport","Exocytosis","Phagocytosis"],1],
+["c5","In passive transport, substances move:",["Against their concentration gradient","Down their gradient, from higher to lower concentration","Only with ATP","Only through vesicles"],1],
+["c5","Transport of substances through specific transport proteins without energy is:",["Facilitated diffusion","Active transport","Endocytosis","Exocytosis"],0],
+["c5","Osmosis is the diffusion of ___ across a selectively permeable membrane.",["Sugar","Water","Proteins","Ions only"],1],
+["c5","A solution with a HIGHER concentration of solute compared with another is:",["Hypotonic","Isotonic","Hypertonic","Neutral"],2],
+["c5","A solution with a LOWER solute concentration compared with another is:",["Hypotonic","Hypertonic","Isotonic","Saturated"],0],
+["c5","An animal cell placed in a hypotonic solution will:",["Shrivel","Lyse (burst)","Stay normal","Become flaccid"],1],
+["c5","An animal cell placed in a hypertonic solution will:",["Burst","Shrivel","Stay normal","Become turgid"],1],
+["c5","Plant cells are healthiest (turgid) in a ___ environment.",["Hypertonic","Isotonic","Hypotonic","Salty"],2],
+["c5","A plant cell in an isotonic solution becomes:",["Turgid","Flaccid (wilts)","Lysed","Larger"],1],
+["c5","The control of water balance is called:",["Thermoregulation","Osmoregulation","Homeostasis of pH","Phagocytosis"],1],
+["c5","Active transport:",["Requires no energy","Uses energy (usually ATP) to pump solutes against their gradient","Only moves water","Moves substances down their gradient"],1],
+["c5","Movement of materials OUT of the cell via vesicles that fuse with the plasma membrane is:",["Endocytosis","Exocytosis","Osmosis","Diffusion"],1],
+["c5","'Cellular eating', in which a cell engulfs a particle into a food vacuole, is:",["Exocytosis","Phagocytosis","Osmosis","Active transport"],1],
+["c5","The total of all chemical reactions in an organism is:",["Metabolism","Homeostasis","Digestion","Respiration"],0],
+["c5","Enzymes are proteins that speed up chemical reactions without being consumed.","TF",0],
+["c5","The specific reactant molecule an enzyme acts on is the:",["Product","Substrate","Inhibitor","Cofactor"],1],
+["c5","The region of an enzyme where the substrate fits is the:",["Active site","Allosteric site","Ribosome","Cristae"],0],
+["c5","The slight change in enzyme shape when the substrate enters, making a snugger fit, is called:",["Lock and key","Induced fit","Denaturation","Inhibition"],1],
+["c5","The enzyme lactase breaks lactose into:",["Two glucose","Glucose and galactose","Glucose and fructose","Amino acids"],1],
+["c5","Many enzymes are named for their substrate with the ending:",["-ose","-ase","-ide","-ine"],1],
+["c5","An inhibitor that acts as a 'substrate imposter' works by:",["Plugging up the active site","Adding phosphate","Changing DNA","Breaking the enzyme into amino acids"],0],
+["c5","Some inhibitors bind away from the active site but:",["Have no effect","Change the enzyme's shape so the active site no longer accepts the substrate","Speed up the reaction","Become products"],1],
+["c5","Penicillin works by blocking an enzyme bacteria use to make:",["DNA","Cell walls","ATP","Flagella"],1],
+["c5","Ibuprofen inhibits an enzyme involved in:",["Making cell walls","Sending pain signals","Digesting protein","Photosynthesis"],1],
+["c5","Energy is defined as:",["The capacity to cause change","Stored heat only","The mass of an object","Light only"],0],
+["c5","Kinetic energy is the energy of:",["Position","Motion","Chemical bonds","Structure"],1],
+["c5","Energy stored because of an object's location or structure is:",["Kinetic energy","Potential energy","Heat","Light"],1],
+["c5","The principle that energy cannot be created or destroyed is:",["Induced fit","Conservation of energy","Osmosis","Homeostasis"],1],
+["c5","A calorie is the energy needed to raise the temperature of 1 g of water by:",["1°C","10°C","100°C","0.1°C"],0],
+["c5","A food Calorie equals:",["1 calorie","100 calories","1,000 calories (1 kcal)","10,000 calories"],2],
+["c5","ATP consists of adenosine plus:",["One phosphate","Two phosphates","Three phosphate groups","Four phosphates"],2],
+["c5","When ATP releases energy it becomes:",["AMP + nothing","ADP + a phosphate group","Glucose","NADH"],1],
+["c5","Up to how many ATP molecules are consumed and recycled each second in a working muscle cell?",["100","10,000","10 million","10 billion"],2],
+["c5","Cellular respiration is an aerobic process, meaning it:",["Does not need oxygen","Requires oxygen","Requires light","Happens only in plants"],1],
+["c5","In cellular respiration, the cell takes in ___ and gets rid of ___.",["CO2, O2","O2, CO2","glucose, O2","water, glucose"],1],
+["c5","The three main stages of cellular respiration in order are:",["Citric acid cycle → glycolysis → ETC","Glycolysis → citric acid cycle → electron transport","ETC → glycolysis → Calvin cycle","Light reactions → Calvin cycle → glycolysis"],1],
+["c5","Glycolysis takes place in the:",["Mitochondrial matrix","Cytoplasm","Inner mitochondrial membrane","Chloroplast"],1],
+["c5","In glycolysis, one glucose molecule is split into two molecules of:",["Lactic acid","Pyruvic acid","Ethanol","Acetyl CoA only"],1],
+["c5","Glycolysis uses 2 ATP and produces 4 ATP, so the net gain is:",["2 ATP","4 ATP","6 ATP","36 ATP"],0],
+["c5","The molecule that carries high-energy electrons from glycolysis and the citric acid cycle is:",["NAD+ → NADH","ATP","Glucose","Chlorophyll"],0],
+["c5","The citric acid (Krebs) cycle completes the breakdown of glucose to ___, released as waste.",["Water","CO2","Lactic acid","Oxygen"],1],
+["c5","The electron transport chain is located in the:",["Cytoplasm","Inner membrane of mitochondria","Outer cell membrane","Stroma"],1],
+["c5","At the end of the electron transport chain, electrons combine with hydrogen and ___ to form water.",["Carbon","Oxygen","Nitrogen","Glucose"],1],
+["c5","Which stage of cellular respiration produces MOST of the ATP?",["Glycolysis","Citric acid cycle","Electron transport chain","Fermentation"],2],
+["c5","Fats and proteins can also be used as fuel in cellular respiration.","TF",0],
+["c5","Fermentation is the ___ harvest of food energy.",["Aerobic","Anaerobic (without oxygen)","Light-dependent","Photosynthetic"],1],
+["c5","In human muscle cells without enough oxygen, pyruvic acid is converted to:",["Ethyl alcohol","Lactic acid","Glucose","CO2 only"],1],
+["c5","The main purpose of fermentation is to:",["Make glucose","Regenerate NAD+ so glycolysis can continue","Produce oxygen","Make 36 ATP"],1],
+["c5","Lactic acid produced in muscles is transported to the ___ and converted back to pyruvic acid.",["Kidney","Liver","Heart","Lungs"],1],
+["c5","Yeast performing alcoholic fermentation produces:",["Lactic acid","Ethyl alcohol and CO2","Oxygen and glucose","Water only"],1],
+["c5","Bread dough rises because of ___ produced by fermenting yeast.",["Oxygen","CO2 bubbles","Lactic acid","Water vapor"],1],
+["c5","Photosynthesis uses ___ and ___ as starting materials.",["Glucose and O2","CO2 and water","ATP and O2","Lactic acid and CO2"],1],
+["c5","Photosynthesis releases ___ as a by-product.",["CO2","Oxygen gas","Glucose","Water"],1],
+["c5","Organisms that make their own organic matter from inorganic ingredients are:",["Heterotrophs","Autotrophs","Consumers","Decomposers"],1],
+["c5","Which is an example of a photosynthetic protist?",["Kelp (alga)","Cyanobacteria","Mushroom","Yeast"],0],
+["c5","The green pigment that absorbs light in chloroplasts is:",["Hemoglobin","Chlorophyll","Melanin","Carotene"],1],
+["c5","Tiny pores in leaves where CO2 enters and O2 exits are:",["Stomata","Grana","Cristae","Villi"],0],
+["c5","The reactants of photosynthesis are the same as the waste products of cellular respiration.","TF",0],
+["c5","The light reactions occur in the ___ and produce ___.",["stroma, glucose","thylakoid membranes, ATP and NADPH","cytoplasm, pyruvic acid","mitochondria, CO2"],1],
+["c5","During the light reactions, water is split, providing electrons and releasing:",["CO2","O2","Glucose","NADH"],1],
+["c5","The Calvin cycle takes place in the:",["Thylakoid membrane","Stroma","Cytoplasm","Nucleus"],1],
+["c5","The inputs of the Calvin cycle are:",["O2, glucose, water","CO2, ATP and NADPH","Light and water only","Pyruvic acid and NAD+"],1],
+["c5","The Calvin cycle depends on light indirectly because:",["It occurs only at night","It needs ATP and NADPH made by the light reactions","It uses chlorophyll directly","It releases oxygen"],1],
+["c5","The initial incorporation of carbon from the atmosphere into organic compounds is called:",["Carbon fixation","Glycolysis","Fermentation","Hydrolysis"],0],
+["c5","Deforestation reduces the biosphere's ability to absorb carbon.","TF",0],
+// ---------- CH 6 ----------
+["c6","Animals that feed mainly on plants and/or algae are:",["Carnivores","Herbivores","Omnivores","Decomposers"],1],
+["c6","Crows, cockroaches and people are examples of:",["Herbivores","Carnivores","Omnivores","Producers"],2],
+["c6","The correct order of the four stages of food processing is:",["Digestion → ingestion → absorption → elimination","Ingestion → digestion → absorption → elimination","Ingestion → absorption → digestion → elimination","Absorption → ingestion → digestion → elimination"],1],
+["c6","The uptake of small nutrient molecules by cells lining the digestive tract is:",["Ingestion","Digestion","Absorption","Elimination"],2],
+["c6","Disposal of undigested material is:",["Ingestion","Absorption","Elimination","Digestion"],2],
+["c6","Chewing is an example of:",["Chemical digestion","Mechanical digestion","Absorption","Elimination"],1],
+["c6","Chemical digestion breaks food polymers into monomers by:",["Dehydration","Hydrolysis using enzymes","Hydrogenation","Fermentation"],1],
+["c6","Food molecules must be dismantled because they are too large to cross cell membranes and are different from the body's own molecules.","TF",0],
+["c6","The enzyme that digests carbohydrates (starch) is:",["Pepsin","Lipase","Amylase","Lactase only"],2],
+["c6","The enzyme that digests proteins in the stomach is:",["Amylase","Pepsin","Lipase","Bile"],1],
+["c6","Fat is digested by:",["Lipase","Pepsin","Amylase","Trypsin only"],0],
+["c6","The human alimentary canal is about how long?",["1.5 m","3 m","9 m","25 m"],2],
+["c6","Which is NOT an accessory organ of digestion?",["Liver","Pancreas","Gallbladder","Esophagus"],3],
+["c6","Chemical digestion begins in the mouth with salivary amylase breaking down:",["Protein","Starch","Fat","DNA"],1],
+["c6","Which is NOT a function of the tongue?",["Tasting food","Shaping food into a ball","Pushing food back for swallowing","Secreting bile"],3],
+["c6","The intersection of the pathways for swallowing and breathing is the:",["Esophagus","Pharynx","Larynx","Trachea"],1],
+["c6","During swallowing, the flap that closes the trachea entrance is the:",["Epiglottis","Sphincter","Uvula","Diaphragm"],0],
+["c6","The esophagus moves food by alternating waves of muscle contraction and relaxation called:",["Peristalsis","Osmosis","Hydrolysis","Emulsification"],0],
+["c6","Gastric juice contains:",["Bile, amylase, water","Hydrochloric acid, pepsin, and mucus","Lipase and bicarbonate","Insulin and glucose"],1],
+["c6","The thick soup formed when food mixes with gastric juice is:",["Bile","Chyme","Feces","Saliva"],1],
+["c6","The stomach is protected from digesting itself by mucus, regulated secretion, and replacing its lining about every:",["Three days","Three weeks","Three months","Year"],0],
+["c6","Gastric ulcers are often caused by the acid-tolerant bacterium:",["E. coli","Helicobacter pylori","Salmonella","Streptococcus"],1],
+["c6","In gastric bypass surgery, the stomach is reduced to about the size of a:",["Football","Chicken egg","Grape","Hand"],1],
+["c6","The major organ for chemical digestion and absorption of nutrients into the blood is the:",["Stomach","Small intestine","Large intestine","Esophagus"],1],
+["c6","The first 25 cm of the small intestine is the:",["Colon","Duodenum","Rectum","Appendix"],1],
+["c6","Pancreatic juice:",["Stores bile","Neutralizes stomach acid and contains digestive enzymes","Absorbs water","Produces feces"],1],
+["c6","Bile is produced by the ___ and stored in the ___.",["gallbladder, liver","liver, gallbladder","pancreas, stomach","stomach, duodenum"],1],
+["c6","Bile salts function to:",["Digest protein","Break up fats into small droplets","Neutralize bases","Absorb water"],1],
+["c6","Finger-like outgrowths of the intestinal lining that increase surface area are:",["Cilia","Villi","Alveoli","Cristae"],1],
+["c6","Microscopic projections on each epithelial cell of the intestine that add more surface area are:",["Microvilli","Pili","Flagella","Root hairs"],0],
+["c6","Compared with the small intestine, the large intestine is:",["Longer and narrower","Shorter but almost twice as wide","The same","The main site of digestion"],1],
+["c6","The appendix contains ___ that make minor contributions to the immune system.",["Red blood cells","White blood cells","Platelets","Enzymes"],1],
+["c6","The main function of the colon is to:",["Digest proteins","Absorb water and produce feces","Produce bile","Secrete pepsin"],1],
+["c6","Some colon bacteria like E. coli produce:",["Vitamin C and D","B vitamins and vitamin K","Insulin","Bile"],1],
+["c6","If the colon cannot reabsorb water efficiently (e.g., infection), the result is:",["Constipation","Diarrhea","Ulcers","Goiter"],1],
+["c6","Constipation occurs when peristalsis moves feces too slowly and too much water is reabsorbed.","TF",0],
+["c6","The rectum (last 15 cm) stores feces and has ___ sphincters.",["One","Two","Three","No"],1],
+["c6","How many essential amino acids must humans obtain from the diet?",["8","13","20","21"],0],
+["c6","Grains combined with legumes can provide all essential amino acids.","TF",0],
+["c6","How many vitamins are essential to human health?",["8","13","17","21"],1],
+["c6","Vitamins are ___ molecules that assist enzymes.",["Inorganic","Organic","Mineral","Lipid only"],1],
+["c6","Minerals are:",["Organic molecules","Inorganic nutrients","Proteins","Vitamins"],1],
+["c6","Too little calcium can result in:",["Goiter","Osteoporosis","High blood pressure","Anemia"],1],
+["c6","Excess sodium can contribute to:",["High blood pressure","Osteoporosis","Goiter","Diabetes only"],0],
+["c6","Health problems caused by an improper or insufficient diet are called:",["Malnutrition","Obesity only","Anemia","Homeostasis"],0],
+["c6","Most victims of protein deficiency are:",["Elderly people","Children","Athletes","Adults in industrialized countries"],1],
+["c6","Obesity is defined by a too-high:",["Blood pressure","Body mass index (BMI)","Heart rate","Glucose"],1],
+["c6","About 96% of a plant's dry weight is organic material made from inorganic nutrients.","TF",0],
+["c6","Plants obtain CO2 from the ___ and water and minerals from the ___.",["soil, air","air, soil","water, sun","roots, leaves"],1],
+["c6","Of the 17 essential plant elements, how many are macronutrients?",["6","8","9","17"],2],
+["c6","Plant micronutrients make up about ___ of a plant's dry weight.",["0.5%","1.5%","50%","98%"],0],
+["c6","Which element is a component of nucleic acids, proteins, ATP AND chlorophyll?",["Nitrogen","Calcium","Potassium","Magnesium"],0],
+["c6","Phosphorus is a major component of nucleic acids, phospholipids and:",["Cellulose","ATP","Starch","Chlorophyll only"],1],
+["c6","Root hairs function to:",["Perform photosynthesis","Increase surface area for absorption","Transport sugar","Fix nitrogen"],1],
+["c6","Bacteria that convert atmospheric N2 to ammonium are:",["Nitrifying bacteria","Ammonifying bacteria","Nitrogen-fixing bacteria","Decomposers only"],2],
+["c6","Bacteria that convert soil ammonium (NH4+) to nitrate (NO3-) are:",["Nitrogen-fixing","Nitrifying","Ammonifying","Photosynthetic"],1],
+["c6","Bacteria that add ammonium to the soil by decomposing organic matter are:",["Ammonifying bacteria","Nitrifying bacteria","Nitrogen-fixing bacteria","Cyanobacteria"],0],
+["c6","Legumes like peas and beans have nitrogen-fixing bacteria living in swellings called:",["Root hairs","Root nodules","Stomata","Petioles"],1],
+["c6","Xylem sap is pulled upward mainly by:",["Pressure flow","Transpiration","Active transport","Gravity"],1],
+["c6","Phloem sap mainly carries the sugar:",["Glucose","Sucrose","Lactose","Starch"],1],
+["c6","Phloem sap moves from a sugar source to a sugar sink by the:",["Transpiration pull","Pressure-flow mechanism","Osmosis only","Peristalsis"],1],
+// ---------- CH 7 ----------
+["c7","In simple animals like hydras and jellyfish, materials are exchanged by:",["A closed circulatory system","Diffusion, since nearly all cells contact the environment","Lungs","Gills only"],1],
+["c7","The three components of a circulatory system are:",["Heart, lungs, kidneys","A central pump, vessels, and a circulating fluid","Blood, lymph, bile","Arteries, alveoli, villi"],1],
+["c7","An open circulatory system is found in:",["Mammals","Fish","Molluscs and arthropods","Birds"],2],
+["c7","Bony fishes, rays and sharks have:",["Open circulation","Single circulation","Double circulation","No circulation"],1],
+["c7","Amphibians, reptiles (including birds) and mammals have:",["Single circulation","Double circulation","Open circulation","Diffusion only"],1],
+["c7","The pulmonary circuit carries blood between the heart and the:",["Body","Lungs","Kidneys","Brain"],1],
+["c7","The systemic circuit carries blood between the heart and the:",["Lungs only","Rest of the body","Gills","Liver only"],1],
+["c7","The human heart has four chambers that prevent oxygen-rich and oxygen-poor blood from mixing.","TF",0],
+["c7","Contraction of the heart is called ___ and relaxation is called ___.",["diastole, systole","systole, diastole","pulse, beat","atrium, ventricle"],1],
+["c7","The normal resting heart rate of a healthy adult is:",["20–40 bpm","60–100 bpm","120–160 bpm","10–14 bpm"],1],
+["c7","The pulse is:",["The force of blood on veins","The stretching of arteries with each heartbeat","The number of breaths","Blood pressure"],1],
+["c7","In a blood pressure reading of 120/80, the 120 is the:",["Diastolic pressure","Systolic pressure","Heart rate","Pulse"],1],
+["c7","Hypertension is persistent blood pressure higher than:",["100/60","120/80","140/90","90/60"],2],
+["c7","The pacemaker (SA node) is located in the wall of the:",["Left ventricle","Right atrium","Aorta","Left atrium"],1],
+["c7","Blood vessels that carry blood AWAY from the heart are:",["Veins","Arteries","Capillaries","Venules"],1],
+["c7","Which vessels have one-way valves to prevent backflow?",["Arteries","Veins","Capillaries","Arterioles"],1],
+["c7","Exchange between blood and tissue cells occurs across:",["Arteries","Veins","Capillaries","The heart"],2],
+["c7","Capillary walls are thick and waterproof.","TF",1,"They are thin and leaky."],
+["c7","The circulatory system of an adult human has about how much blood?",["1 L","5 L","10 L","20 L"],1],
+["c7","Plasma makes up about ___ of blood.",["45%","55%","90%","10%"],1],
+["c7","Red blood cells are also called:",["Leukocytes","Erythrocytes","Platelets","Neurons"],1],
+["c7","Hemoglobin is an ___-containing protein that transports oxygen.",["Iodine","Iron","Calcium","Sodium"],1],
+["c7","Human red blood cells lack nuclei, which:",["Makes them divide faster","Leaves more room to carry hemoglobin","Helps them fight infection","Helps clotting"],1],
+["c7","A condition with abnormally low hemoglobin or low red blood cell number is:",["Hemophilia","Anemia","Leukemia","Hypertension"],1],
+["c7","The hormone EPO that stimulates red blood cell production is made by the:",["Liver","Kidneys","Heart","Pancreas"],1],
+["c7","Abusing synthetic EPO to increase blood oxygen is called:",["Apheresis","Blood doping","Transfusion","Dialysis"],1],
+["c7","Compared with red blood cells, white blood cells:",["Lack nuclei","Contain nuclei, are larger, less abundant and lack hemoglobin","Carry oxygen","Are more abundant"],1],
+["c7","White blood cells temporarily increase in number when the body is fighting an infection.","TF",0],
+["c7","Platelets release clotting factors that convert fibrinogen into:",["Fibrin","Hemoglobin","Plasma","Collagen"],0],
+["c7","Hemophilia is:",["An iron deficiency","An inherited disease causing excessive bleeding due to clotting factor gene mutation","A type of cancer","High blood pressure"],1],
+["c7","Removing only platelets or plasma from a donor and returning the rest is called:",["Whole blood donation","Apheresis","Doping","Dialysis"],1],
+["c7","A cancer originating in bone marrow cells that can be treated with stem cells is:",["Anemia","Leukemia","Hemophilia","Atherosclerosis"],1],
+["c7","A chronic disease in which plaque develops in the inner walls of arteries is:",["Atherosclerosis","Anemia","COPD","Goiter"],0],
+["c7","The respiratory surface must be:",["Thick and dry","Thin, moist, and covered by a single layer of living cells","Covered with cuticle","Made of cartilage"],1],
+["c7","Leeches, earthworms and frogs can use their ___ as a respiratory surface.",["Gills","Entire outer skin","Tracheae","Lungs only"],1],
+["c7","Insects breathe using:",["Gills","Lungs","A tracheal system","Skin only"],2],
+["c7","Fishes, lobsters and sea slugs exchange gases using:",["Lungs","Gills","Tracheae","Alveoli"],1],
+["c7","Which is the correct path of air?",["Pharynx → trachea → larynx → bronchi","Nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → alveoli","Larynx → pharynx → alveoli → bronchi","Trachea → alveoli → bronchi → bronchioles"],1],
+["c7","The larynx is also called the:",["Windpipe","Voice box","Throat","Air sac"],1],
+["c7","Grape-like clusters of air sacs where gas exchange occurs are:",["Bronchi","Alveoli","Villi","Nephrons"],1],
+["c7","The lungs' alveoli provide about ___ times more surface area than skin.",["5","50","500","5000"],1],
+["c7","During inhalation, the diaphragm:",["Relaxes and moves up","Contracts and moves down","Does not move","Pushes air out"],1],
+["c7","Air moves into the lungs by:",["Positive pressure breathing","Negative pressure breathing","Active transport","Osmosis"],1],
+["c7","Normal breathing rate maintained by the brainstem is about:",["10–14 per minute","60–100 per minute","30–40 per minute","2–4 per minute"],0],
+["c7","Breathing control centers in the brain increase breathing rate mainly in response to rising levels of:",["O2","CO2 in the blood","Glucose","Iron"],1],
+["c7","A hemoglobin molecule consists of ___ polypeptide chains.",["Two","Three","Four","Six"],2],
+["c7","The most common cause of anemia is:",["Iron deficiency","Too much vitamin C","Smoking","Hemophilia"],0],
+["c7","Carbon monoxide is dangerous because it binds to hemoglobin more tightly than O2.","TF",0],
+["c7","Smoking can lead to chronic obstructive pulmonary disease (COPD), characterized by damaged alveoli that lose elasticity.","TF",0],
+["c7","Cigarette smoke contains more than how many chemicals?",["40","400","4,000","4 million"],2],
+// ---------- CH 8 ----------
+["c8","Which three organ systems exchange materials directly with the external environment?",["Nervous, muscular, skeletal","Digestive, respiratory, urinary","Circulatory, nervous, endocrine","Immune, skeletal, urinary"],1],
+["c8","Which system connects to nearly every organ system, transporting materials and carrying wastes away?",["Circulatory system","Nervous system","Skeletal system","Urinary system"],0],
+["c8","The internal environment of vertebrates includes the ___ that fills spaces between cells.",["Plasma","Interstitial fluid","Bile","Urine"],1],
+["c8","Homeostasis literally means:",["Changing state","Steady state","Same species","Water balance"],1],
+["c8","The homeostatic mechanism that controls body temperature is:",["Osmoregulation","Thermoregulation","Excretion","Filtration"],1],
+["c8","Animals such as mammals and birds that derive most body heat from their own metabolism are:",["Ectotherms","Endotherms","Autotrophs","Heterotrophs"],1],
+["c8","Fishes, amphibians and nonbird reptiles that get heat mainly from their surroundings are:",["Endotherms","Ectotherms","Producers","Homeotherms"],1],
+["c8","When body temperature falls below normal, blood vessels near the skin:",["Dilate","Constrict","Burst","Stay the same"],1],
+["c8","Which is a response to body temperature ABOVE the set point?",["Shivering","Blood vessels constrict","Sweating and blood vessel dilation","Increased metabolic rate"],2],
+["c8","The human body temperature set point is near:",["30°C","37°C","40°C","42°C"],1],
+["c8","Osmoregulation is the control of the gain or loss of:",["Heat","Water and solutes","Oxygen","Proteins"],1],
+["c8","Besides osmoregulation, the urinary system plays an important role in:",["Digestion","Excretion of wastes","Gas exchange","Producing red blood cells"],1],
+["c8","The kidneys contain nearly ___ of thin tubes called tubules.",["1 mile","10 miles","100 miles","1000 miles"],2],
+["c8","Filtrate contains valuable substances like water and glucose AND wastes such as:",["Urea","Hemoglobin","Platelets","Red blood cells"],0],
+["c8","The functional units within the kidneys are:",["Neurons","Nephrons","Alveoli","Villi"],1],
+["c8","Urine is stored in the:",["Ureter","Urethra","Urinary bladder","Kidney"],2],
+["c8","The correct path of urine is:",["Kidney → urethra → bladder → ureter","Kidney → ureter → bladder → urethra","Bladder → kidney → ureter → urethra","Ureter → kidney → bladder → urethra"],1],
+["c8","The nephron process that forces water and small molecules out of blood into the tubule is:",["Filtration","Reabsorption","Secretion","Excretion"],0],
+["c8","Reclaiming water and valuable solutes from the filtrate back into the blood is:",["Filtration","Reabsorption","Secretion","Excretion"],1],
+["c8","Transporting certain substances like some ions and drugs INTO the filtrate is:",["Reabsorption","Secretion","Filtration","Absorption"],1],
+["c8","The four key functions of a nephron in order are:",["Secretion, filtration, excretion, reabsorption","Filtration, reabsorption, secretion, excretion","Excretion, secretion, reabsorption, filtration","Reabsorption, filtration, excretion, secretion"],1],
+["c8","Hormones regulate the kidney's nephrons to maintain water balance.","TF",0],
+["c8","The presence of glucose in urine suggests:",["Pregnancy","Diabetes","Dehydration","Anemia"],1],
+["c8","Pregnancy can be confirmed by a specific hormone excreted in urine.","TF",0],
+["c8","Which is NOT listed as a factor affecting urine composition?",["Environment","Disease","Diet","Hair color"],3],
+// ---------- CH 9-10 ----------
+["c910","At the cellular level, cell division produces:",["Four haploid cells","Two genetically identical daughter cells","Gametes only","One larger cell"],1],
+["c910","Which is NOT a role of cell division?",["Replacing damaged cells","Growth","Reproduction","Digesting food"],3],
+["c910","In eukaryotes, DNA is wrapped around proteins called:",["Histones","Enzymes","Collagen","Hemoglobin"],0],
+["c910","DNA wrapped around a group of histones is a:",["Chromatid","Nucleosome","Centromere","Ribosome"],1],
+["c910","The narrow 'waist' that joins sister chromatids is the:",["Centriole","Centromere","Centrosome","Nucleolus"],1],
+["c910","The cell cycle consists of:",["Mitosis and meiosis","Interphase and the mitotic phase","G1 and G2 only","Prophase and telophase"],1],
+["c910","The mitotic phase includes mitosis (nucleus divides) and ___ (cytoplasm divides).",["Interphase","Cytokinesis","S phase","Meiosis"],1],
+["c910","DNA is duplicated during the ___ phase of interphase.",["G1","S","G2","M"],1],
+["c910","During G1, each chromosome consists of:",["Two sister chromatids","A single chromatid","Four chromatids","No DNA"],1],
+["c910","In which phase does the cell prepare to divide with chromosomes made of two sister chromatids?",["G1","S","G2","Cytokinesis"],2],
+["c910","During metaphase of mitosis, chromosomes:",["Line up at the middle of the cell","Separate to opposite poles","Decondense","Duplicate"],0],
+["c910","During anaphase of mitosis:",["Chromosomes line up","Sister chromatids separate to opposite poles","The nuclear envelope reforms","DNA is copied"],1],
+["c910","A human somatic (body) cell has how many chromosomes?",["23","44","46","92"],2],
+["c910","Matching pairs of chromosomes carrying genes for the same characters are:",["Sister chromatids","Homologous chromosomes","Sex chromosomes only","Nucleosomes"],1],
+["c910","Humans have ___ pairs of autosomes plus one pair of sex chromosomes.",["21","22","23","46"],1],
+["c910","Human gametes are ___ with ___ chromosomes.",["diploid, 46","haploid, 23","haploid, 46","diploid, 23"],1],
+["c910","The fertilized egg (zygote) is:",["Haploid (n)","Diploid (2n = 46)","Triploid","Tetraploid"],1],
+["c910","Crossing over (exchange of segments between homologous chromosomes) occurs during:",["Prophase I","Metaphase II","Anaphase II","Interphase"],0],
+["c910","In meiosis I, ___ separate; in meiosis II, ___ separate.",["sister chromatids, homologs","homologous chromosomes, sister chromatids","nuclei, cytoplasm","genes, alleles"],1],
+["c910","At the end of telophase I, two haploid cells form whose chromosomes are still doubled.","TF",0],
+["c910","Mitosis produces ___ while meiosis produces ___.",["four haploid cells, two diploid cells","two diploid identical cells, four haploid different cells","two haploid cells, four diploid cells","one cell, two cells"],1],
+["c910","Meiosis uses how many divisions?",["One","Two","Three","Four"],1],
+["c910","Asexual reproduction creates offspring that are genetically identical to the parent.","TF",0],
+["c910","Separation of a parent into two or more offspring of about equal size is:",["Budding","Fission","Fragmentation","Fertilization"],1],
+["c910","Outgrowth and splitting off of a new individual from a parent is:",["Fission","Budding","Regeneration","Meiosis"],1],
+["c910","Breakdown of the body into pieces followed by regrowth of lost parts is:",["Fragmentation/regeneration","Budding","Fission","Gametogenesis"],0],
+["c910","One individual having both male and female reproductive systems is:",["Hermaphroditism","Parthenogenesis","Fragmentation","Budding"],0],
+["c910","The scrotum promotes sperm formation by keeping sperm-forming cells about ___ cooler than body temperature.",["2°C","10°C","0.5°C","20°C"],0],
+["c910","The female gonads are the:",["Uteri","Ovaries","Oviducts","Cervix"],1],
+["c910","A follicle consists of:",["Many eggs and sperm","A single egg surrounded by cells that nourish and protect it","The uterine lining","The corpus luteum only"],1],
+["c910","Fertilization typically occurs in the:",["Uterus","Oviduct","Vagina","Ovary"],1],
+["c910","After ovulation, the remains of the follicle form the ___, which secretes hormones.",["Endometrium","Corpus luteum","Cervix","Placenta"],1],
+["c910","The blood-rich uterine lining where an embryo implants is the:",["Endometrium","Cervix","Oviduct","Follicle"],0],
+["c910","Spermatogenesis occurs in the:",["Epididymis","Seminiferous tubules of the testes","Scrotum wall","Prostate"],1],
+["c910","Primary spermatocytes are ___ and secondary spermatocytes are ___.",["haploid, diploid","diploid, haploid","both haploid","both diploid"],1],
+["c910","Sperm mature, become motile, and are stored in the:",["Seminiferous tubules","Epididymis","Ovary","Scrotum fluid"],1],
+["c910","A primary oocyte is paused (arrested) in:",["Prophase of meiosis I","Metaphase of meiosis II","Anaphase I","Interphase"],0],
+["c910","The hormone that can trigger a primary oocyte to develop further is:",["Estrogen","FSH (follicle-stimulating hormone)","EPO","Testosterone"],1],
+["c910","The ovulated secondary oocyte is arrested at metaphase of meiosis II until:",["Birth","Entry of a sperm triggers completion of meiosis II","Menstruation","Puberty"],1],
+["c910","Oogenesis produces how many mature eggs from each parent cell?",["One","Two","Four","Eight"],0],
+["c910","Which is a difference between spermatogenesis and oogenesis?",["Only spermatogenesis makes haploid gametes","Males make sperm daily from puberty, while females make primary oocytes only during fetal development","Eggs are smaller than sperm","Sperm contain more nutrients"],1],
+["c910","The female reproductive cycle consists of two cycles:",["Ovarian and menstrual cycles","Cell cycle and Krebs cycle","Calvin and ovarian cycles","Menstrual and cardiac cycles"],0],
+["c910","Menstruation is the breakdown of the endometrium and is a sign that pregnancy has NOT occurred.","TF",0],
+["c910","The membrane-enclosed sac at the tip of the sperm head containing enzymes is the:",["Acrosome","Mitochondrion","Flagellum","Nucleus"],0],
+["c910","The mitochondria in the sperm's middle use ___ from semen to power the flagellum.",["Glucose","Fructose","Lactose","Starch"],1],
+["c910","The sperm's acrosomal enzymes digest the ___ surrounding the egg.",["Jelly coat","Nucleus","Endometrium","Placenta"],0],
+["c910","Cleavage is a series of rapid cell divisions in which the size of the embryo:",["Doubles","Does not change","Decreases by half","Triples"],1],
+["c910","Gastrulation begins about ___ days after conception.",["2","9","30","90"],1],
+["c910","The ectoderm develops into the:",["Heart and kidneys","Nervous system and outer layer of skin","Lining of digestive system","Liver and pancreas"],1],
+["c910","The endoderm becomes the:",["Nervous system","Innermost lining of the digestive system, liver, pancreas, thyroid","Muscles","Skin epidermis"],1],
+["c910","The mesoderm gives rise to:",["Nervous system","Heart, kidneys and muscles","Digestive lining","Epidermis"],1],
+["c910","The inner cell mass of the blastocyst consists of:",["Placenta cells","Stem cells","Red blood cells","Gametes"],1],
+["c910","The outer cell layer of the blastocyst becomes part of the:",["Placenta","Brain","Heart","Liver"],0],
+["c910","Sepals and petals are modified:",["Roots","Leaves","Stems","Seeds"],1],
+["c910","The male reproductive organ of a flower (anther + filament) is the:",["Carpel","Stamen","Sepal","Ovary"],1],
+["c910","The carpel consists of the:",["Anther and filament","Stigma, style and ovary","Sepal and petal","Pollen and ovule"],1],
+["c910","After fertilization, the ovule becomes the ___ and the ovary becomes the ___.",["fruit, seed","seed, fruit","flower, seed","pollen, fruit"],1],
+["c910","The diploid plant body that produces spores is the:",["Gametophyte","Sporophyte","Pollen","Embryo sac"],1],
+["c910","In plants, spores are produced by ___ and gametes are produced by ___.",["mitosis, meiosis","meiosis, mitosis","fertilization, meiosis","mitosis, fertilization"],1],
+["c910","The male gametophyte is the:",["Embryo sac","Pollen grain","Ovule","Anther"],1],
+["c910","The female gametophyte is the:",["Pollen grain","Embryo sac","Stamen","Sepal"],1],
+["c910","Pollination is the delivery of pollen from the ___ to the ___.",["stigma, anther","anther, stigma","ovary, style","sepal, petal"],1],
+["c910","Double fertilization forms a diploid zygote and a ___ endosperm nucleus.",["Haploid","Diploid","Triploid (3n)","Tetraploid"],2],
+["c910","The transmission of traits from one generation to the next is:",["Genetics","Heredity","Evolution","Mutation"],1],
+["c910","Mendel called genes:",["Alleles","Heritable factors","Chromosomes","Loci"],1],
+["c910","A heritable feature that varies among individuals (e.g., flower color) is a:",["Trait","Character","Allele","Genotype"],1],
+["c910","A variant of a character, such as purple flowers, is a:",["Trait","Character","Locus","Gene pool"],0],
+["c910","Offspring of two different purebred varieties are:",["Hybrids","Clones","Mutants","Gametes"],0],
+["c910","The parental plants are the P generation; their hybrid offspring are the:",["F2 generation","F1 generation","P2 generation","G1 generation"],1],
+["c910","The specific location of a gene on a chromosome is its:",["Allele","Locus","Centromere","Trait"],1],
+["c910","Alternative versions of a gene are called:",["Loci","Alleles","Chromatids","Traits"],1],
+["c910","An organism with two identical alleles for a gene (e.g., PP or pp) is:",["Heterozygous","Homozygous","Hybrid","Codominant"],1],
+["c910","An organism with genotype Pp is:",["Homozygous dominant","Homozygous recessive","Heterozygous","Haploid"],2],
+["c910","An organism's physical appearance is its ___, and its genetic makeup is its ___.",["genotype, phenotype","phenotype, genotype","allele, locus","trait, character"],1],
+["c910","Crossing two heterozygous plants (Pp × Pp) gives a phenotype ratio of:",["1:1","3:1","1:2:1","9:3:3:1"],1],
+["c910","The genotype ratio from Pp × Pp is:",["3:1","1:2:1 (PP:Pp:pp)","1:1","All Pp"],1],
+["c910","If both parents are carriers (Dd × Dd) of a recessive disorder, the chance a child is affected (dd) is:",["0%","25%","50%","75%"],1],
+["c910","Ff × ff will produce what proportion of ff offspring?",["0%","25%","50%","100%"],2],
+["c910","A dominant trait is always the more common or normal phenotype.","TF",1,"Dominant does NOT mean normal or common."],
+["c910","Traits seen most often in nature are called:",["Recessive traits","Wild-type traits","Mutant traits","Sex-linked traits"],1],
+["c910","A family tree used to analyze inheritance is a:",["Punnett square","Pedigree","Karyotype","Genome"],1],
+["c910","Which is a DOMINANT human trait?",["No freckles","Attached earlobe","Widow's peak","Straight hairline"],2],
+["c910","Which is a RECESSIVE human trait?",["Freckles","Free earlobe","Widow's peak","Attached earlobe"],3],
+["c910","The ABO blood groups involve how many alleles of a single gene?",["Two","Three","Four","Six"],1],
+["c910","The ABO system has ___ possible genotypes and ___ phenotypes.",["four, six","six, four","three, four","four, four"],1],
+["c910","In type AB blood, both IA and IB are expressed. This is called:",["Complete dominance","Codominance","Recessiveness","Sex-linkage"],1],
+["c910","A person with blood type O has genotype:",["IAIB","ii","IAi","IBIB"],1],
+["c910","A person with type A blood has antibodies against:",["A","B","Both A and B","Neither"],1],
+["c910","Human males have sex chromosomes ___ and females ___.",["XX, XY","XY, XX","YY, XX","X, Y"],1],
+["c910","A human sperm cell can carry:",["22 + X or 22 + Y","44 + XY","23 + X","46 + Y"],0],
+["c910","The probability that a child will be male is:",["25%","50%","75%","100%"],1],
+["c910","Most sex-linked genes are found on the:",["Y chromosome","X chromosome","Autosomes","Mitochondria"],1]
+];
+const Q=RAW.map((a,i)=>({id:i,ch:a[0],q:a[1],o:a[2]==="TF"?TF:a[2],a:a[3],e:a[4]||"",fixed:a[2]==="TF"||a[2].some(x=>/^All of|^None of|^Both /i.test(x))}));
+
+const FC=[
+["c1","Regulation","Adjusting the internal environment within appropriate limits."],["c1","Taxonomy","Branch of biology that names and classifies species into a hierarchy."],["c1","Species","Organisms that live in the same place/time and can interbreed to produce healthy offspring."],["c1","Protists","Eukaryotes that don't fit plants, fungi or animals (amoeba, seaweeds)."],["c1","Genome","The entire set of genetic information an organism inherits (~3 billion letters in humans)."],["c1","Gene","Heredity unit: a specific DNA sequence passed from the previous generation."],["c1","Emergent properties","New properties at each level due to arrangement and interaction of parts."],["c1","Population vs Community","Population = one species; Community = all organisms in an ecosystem."],
+["c23","Trace elements","Needed in tiny amounts (below 0.01%) but essential, e.g., iodine, fluorine."],["c23","Cohesion","Tendency of molecules of the same kind to stick together (hydrogen bonds)."],["c23","Surface tension","How hard it is to stretch or break the surface of a liquid."],["c23","Buffer","Substance that minimizes pH change by accepting or donating H+."],["c23","Isomers","Same molecular formula, different structure (glucose & fructose)."],["c23","Dehydration reaction","Links monomers, removes a water molecule."],["c23","Hydrolysis","Breaks polymers, adds a water molecule."],["c23","Functional group","Atoms directly involved in chemical reactions (-OH, -COOH)."],["c23","Glycogen vs Starch","Glycogen = animal energy storage; Starch = plant energy storage."],["c23","Cellulose","Plant cell wall polymer; most abundant organic compound; animals can't digest it."],["c23","Triglyceride","Glycerol + three fatty acids."],["c23","Saturated fat","Maximum hydrogens, no double bonds, solid at room temperature."],["c23","Trans fat","Unhealthy unsaturated fat created by hydrogenation."],["c23","Steroid","Lipid with four fused rings (cholesterol, estrogen, testosterone)."],["c23","Peptide bond","Bond between amino acids formed by dehydration."],["c23","Nucleotide","Five-carbon sugar + phosphate + nitrogenous base."],
+["c4","Cell theory","All living things are made of cells; all cells come from earlier cells."],["c4","Nucleoid","Region of DNA in a prokaryote, not enclosed by membrane."],["c4","Fluid mosaic","Membrane model: molecules move freely (fluid) + diverse proteins (mosaic)."],["c4","Extracellular matrix","Sticky collagen coat secreted by animal cells; holds cells together."],["c4","Nucleolus","Site in the nucleus where ribosome components are made."],["c4","Chromatin","Long DNA molecules + associated proteins in the nucleus."],["c4","Rough ER","ER with ribosomes; makes proteins."],["c4","Smooth ER","No ribosomes; makes lipids/steroids, detoxifies drugs (liver)."],["c4","Golgi apparatus","Receives, refines, stores and distributes cell products."],["c4","Lysosome","Sac of digestive enzymes in animal cells; also sculpts fingers in embryo."],["c4","Cristae","Folds of inner mitochondrial membrane; increase area for respiration."],["c4","Grana","Stacks of disks in chloroplasts that trap light."],["c4","Cytoskeleton","Protein fibers (microtubules, intermediate filaments, microfilaments) for support & movement."],["c4","Anatomy vs Physiology","Anatomy = structure; Physiology = function."],["c4","Tissue","Integrated group of similar cells performing a specific function."],["c4","Cuticle","Waxy coating on leaves/stems that prevents water loss."],["c4","Xylem vs Phloem","Xylem = water & minerals up; Phloem = sugars around the plant."],
+["c5","Passive transport","Diffusion across a membrane without energy, down the gradient."],["c5","Facilitated diffusion","Passive transport through specific transport proteins."],["c5","Osmosis","Diffusion of water across a selectively permeable membrane."],["c5","Hypertonic","Higher solute concentration (animal cell shrivels)."],["c5","Hypotonic","Lower solute concentration (animal cell lyses; plant cell turgid)."],["c5","Active transport","Uses ATP to pump solutes against their gradient."],["c5","Phagocytosis","Cellular eating: engulfing a particle into a food vacuole."],["c5","Induced fit","Enzyme changes shape slightly when substrate binds."],["c5","Metabolism","Total of all chemical reactions in an organism."],["c5","Potential energy","Stored energy due to location or structure."],["c5","ATP","Adenosine + 3 phosphates; releases energy → ADP + P."],["c5","Glycolysis","Cytoplasm: glucose → 2 pyruvic acid; net 2 ATP."],["c5","Electron transport chain","Inner mitochondrial membrane; O2 accepts electrons → water; most ATP."],["c5","Fermentation","Anaerobic harvest; regenerates NAD+ (lactic acid or alcohol + CO2)."],["c5","Autotroph","Makes its own organic matter from inorganic ingredients."],["c5","Stomata","Leaf pores: CO2 in, O2 out."],["c5","Calvin cycle","In stroma; makes sugar from CO2 using ATP & NADPH."],["c5","Carbon fixation","Incorporating atmospheric carbon into organic compounds."],
+["c6","Four stages","Ingestion → Digestion → Absorption → Elimination."],["c6","Peristalsis","Waves of muscle contraction that push food along."],["c6","Epiglottis","Flap that closes the trachea during swallowing."],["c6","Chyme","Thick soup of food + gastric juice in the stomach."],["c6","Gastric juice","HCl + pepsin + mucus."],["c6","Duodenum","First 25 cm of small intestine; receives pancreatic juice & bile."],["c6","Bile","Made by liver, stored in gallbladder; breaks fats into droplets."],["c6","Villi / Microvilli","Folds and projections that increase absorptive surface area."],["c6","Colon","Absorbs water, forms feces."],["c6","Vitamins vs Minerals","Vitamins = 13 organic; Minerals = 21 inorganic elements."],["c6","Macronutrients (plants)","9 of 17 essential elements, needed in large amounts."],["c6","Nitrogen fixation","N2 → ammonium by nitrogen-fixing bacteria."],["c6","Transpiration","Water loss from leaves that pulls xylem sap upward."],["c6","Pressure flow","Movement of phloem sap from sugar source to sugar sink."],
+["c7","Open vs closed circulation","Open: fluid flows among cells (molluscs, arthropods). Closed: blood in vessels."],["c7","Pulmonary circuit","Heart ↔ lungs."],["c7","Systemic circuit","Heart ↔ rest of body."],["c7","Systole / Diastole","Contraction / relaxation of the heart."],["c7","SA node","Pacemaker in wall of right atrium."],["c7","Hypertension","Blood pressure persistently above 140/90."],["c7","Erythrocytes","Red blood cells: hemoglobin, no nucleus, disk-shaped."],["c7","Leukocytes","White blood cells: nucleus, fight infection."],["c7","Fibrin","Threadlike protein formed from fibrinogen; makes the clot."],["c7","EPO","Kidney hormone that increases red blood cell production."],["c7","Apheresis","Removing only platelets or plasma from donated blood."],["c7","Atherosclerosis","Plaque builds up inside artery walls."],["c7","Respiratory surface","Thin, moist, single layer of living cells."],["c7","Alveoli","Air sacs where gas exchange occurs (50× skin area)."],["c7","Negative pressure breathing","Expanding chest lowers lung pressure so air rushes in."],["c7","COPD","Smoking disease: chronic cough, damaged alveoli lose elasticity."],
+["c8","Homeostasis","Maintaining steady internal conditions despite external change."],["c8","Endotherm","Heat from own metabolism (mammals, birds)."],["c8","Ectotherm","Heat from surroundings (fish, amphibians, nonbird reptiles)."],["c8","Osmoregulation","Control of gain or loss of water and solutes."],["c8","Nephron","Functional unit of the kidney."],["c8","Filtration","Water and small molecules forced from blood into the tubule."],["c8","Reabsorption","Water & valuable solutes returned from filtrate to blood."],["c8","Secretion","Substances (ions, drugs) transported into the filtrate."],
+["c910","Centromere","Narrow waist joining sister chromatids."],["c910","Nucleosome","DNA wrapped around histone proteins."],["c910","S phase","DNA synthesis (duplication) during interphase."],["c910","Cytokinesis","Division of the cytoplasm."],["c910","Homologous chromosomes","Matching pair carrying genes for the same characters."],["c910","Diploid / Haploid","2n = 46 (body cells) / n = 23 (gametes)."],["c910","Crossing over","Exchange of segments between homologs in prophase I."],["c910","Corpus luteum","Remains of follicle after ovulation; secretes hormones."],["c910","Endometrium","Blood-rich uterine lining where embryo implants."],["c910","Acrosome","Enzyme sac on sperm head; digests egg's jelly coat."],["c910","Cleavage","Rapid cell divisions with no change in embryo size."],["c910","Gastrulation","~Day 9; forms ectoderm, mesoderm, endoderm."],["c910","Sporophyte / Gametophyte","Diploid spore-maker / haploid gamete-maker."],["c910","Double fertilization","Forms zygote (2n) + endosperm (3n)."],["c910","Allele","Alternative version of a gene at the same locus."],["c910","Homozygous / Heterozygous","Two identical alleles / two different alleles."],["c910","Phenotype / Genotype","Appearance / genetic makeup."],["c910","Codominance","Both alleles expressed in heterozygote (IAIB = type AB)."],["c910","Sex-linked gene","Gene on a sex chromosome, mostly on X."]
+];
+
+/* ---------- storage ---------- */
+const S={get(k,d){try{const v=localStorage.getItem("bio_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("bio_"+k,JSON.stringify(v))}catch(e){}}};
+let mist=S.get("mist",{}),stats=S.get("stats",{}),hist=S.get("hist",[]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const perm=q=>q.fixed?q.o.map((_,i)=>i):shuf(q.o.map((_,i)=>i));
+const L="ABCD";
+function record(id,ok){const q=Q[id];const s=stats[q.ch]||(stats[q.ch]={c:0,t:0});s.t++;if(ok)s.c++;if(ok){if(mist[id]){delete mist[id]}}else mist[id]=(mist[id]||0)+1;S.set("stats",stats);S.set("mist",mist)}
+
+/* ---------- state ---------- */
+let st={view:"home",ex:null,pr:null,fc:{ch:"all",i:0,flip:false,order:null}};
+const app=document.getElementById("app"),dlg=document.getElementById("dlg");
+let tick=null;
+
+function setView(v){st.view=v;if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);render();window.scrollTo(0,0)}
+
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===st.view));
+  clearInterval(tick);tick=null;
+  ({home,exam,practice,review,cards,mistakes}[st.view]||home)();
+  snap();
+}
+
+/* ---------- HOME ---------- */
+function home(){
+  const best=hist.length?Math.max(...hist.map(h=>h.p)):null;
+  const nm=Object.keys(mist).length;
+  const chs=Object.keys(CH).map(k=>{const n=Q.filter(q=>q.ch===k).length,s=stats[k],acc=s&&s.t?Math.round(s.c/s.t*100):null;
+    return `<div class="card"><span class="tag en">${esc(CH[k])}</span><p class="mute" style="margin:8px 0">${n} سؤال · في الاختبار ≈ ${W[k]}</p>
+    <div class="bar"><i style="width:${acc||0}%"></i></div><p class="mute" style="font-size:14px;margin:6px 0 10px">${acc===null?"لسه ما تدربت":"دقتك "+acc+"% من "+s.t+" محاولة"}</p>
+    <button data-act="prch" data-ch="${k}">تدرّب على الشابتر</button></div>`}).join("");
+  app.innerHTML=`<div class="hero">
+   <div class="heroL"><h2>جاهز لبكرة؟ ابدأ باختبار تجريبي كامل</h2>
+    <p style="opacity:.85;margin:0 0 18px">40 سؤال موزعة على كل الشباتر حسب حجمها، بوقت، وبعدها تصحيح كامل مع تحليل لكل شابتر.</p>
+    <div class="row"><button class="btn" data-act="goexam">ابدأ محاكي الاختبار</button><button data-act="go" data-v="practice" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">بنك الأسئلة</button></div>
+    <div class="stats"><div><b>${Q.length}</b>سؤال في البنك</div><div><b>${FC.length}</b>بطاقة مصطلح</div><div><b>${best===null?"—":best+"%"}</b>أفضل نتيجة اختبار</div><div><b>${nm}</b>سؤال في أخطائي</div></div></div>
+   <div class="card"><h3>خطة آخر ليلة</h3><ol class="plan">
+    <li>اقرأ <a href="#review" data-act="go" data-v="review">المراجعة السريعة</a> كاملة (30–40 دقيقة).</li>
+    <li>سوِّ <b>اختبار تجريبي أول</b> بدون ما تشوف الملفات.</li>
+    <li>شوف تحليل الشباتر وتدرّب على أضعف شابترين من بنك الأسئلة.</li>
+    <li>راجع <b>أخطائي</b> لين تصفر القائمة.</li>
+    <li>اختبار تجريبي ثاني — هدفك فوق 85%.</li>
+    <li>قبل النوم: بطاقات المصطلحات 15 دقيقة، ونم بدري.</li></ol>
+    <p class="mute" style="font-size:14px">الأسئلة مكتوبة من سلايدات الدكتور نفسها، بالإنجليزي مثل الاختبار.</p></div>
+  </div>
+  <h2 style="margin-top:28px">الشباتر</h2><div class="grid">${chs}</div>`;
+}
+
+/* ---------- EXAM ---------- */
+function newExam(min){
+  let ids=[];for(const k in W){ids=ids.concat(shuf(Q.filter(q=>q.ch===k).map(q=>q.id)).slice(0,W[k]))}
+  ids=shuf(ids);
+  st.ex={ids,perm:ids.map(i=>perm(Q[i])),ans:ids.map(()=>null),flag:ids.map(()=>false),cur:0,start:Date.now(),dur:min*60000,done:false,wrongOnly:false};
+  S.set("exam",st.ex);
+}
+function exam(){
+  const ex=st.ex;
+  if(!ex){
+    app.innerHTML=`<div class="card" style="max-width:720px"><h2>محاكي الاختبار النهائي</h2>
+    <p>40 سؤال اختيار من متعدد و صح/خطأ، مسحوبة عشوائياً بنفس توزيع الشباتر. كل مرة تطلع أسئلة مختلفة وترتيب خيارات مختلف.</p>
+    ${Object.keys(W).map(k=>`<div class="row" style="margin:6px 0"><span class="en" style="flex:1 1 200px;font-size:14px">${esc(CH[k])}</span><div class="bar" style="flex:2 1 150px"><i style="width:${W[k]/7*100}%;background:var(--acc)"></i></div><b style="width:28px">${W[k]}</b></div>`).join("")}
+    <div class="row" style="margin-top:18px"><label for="dur">الوقت:</label><select id="dur" style="min-height:44px;border-radius:12px;padding:0 10px;border:1px solid var(--line);background:var(--card)"><option value="40">40 دقيقة</option><option value="60" selected>60 دقيقة</option><option value="90">90 دقيقة</option></select>
+    <button class="btn" data-act="startexam">ابدأ الاختبار</button></div></div>
+    ${hist.length?`<div class="card" style="max-width:720px;margin-top:16px"><h3>محاولاتك السابقة</h3>${hist.slice(-8).reverse().map(h=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(h.d)}</span><b>${h.s}/40 · ${h.p}%</b></div>`).join("")}</div>`:""}`;
+    return;
+  }
+  if(ex.done) return examResult();
+  const i=ex.cur,q=Q[ex.ids[i]],p=ex.perm[i];
+  const answered=ex.ans.filter(a=>a!==null).length;
+  app.innerHTML=`<div class="sticky row" style="justify-content:space-between"><span class="timer" id="tm"></span><span>أجبت ${answered}/40</span><button class="btn" data-act="submitask">سلّم الاختبار</button></div>
+  <div class="layout" style="margin-top:14px"><div class="card">
+   <div class="row" style="justify-content:space-between"><b>سؤال ${i+1} من 40</b><span class="tag en">${esc(CH[q.ch])}</span></div>
+   <p class="q en">${esc(q.q)}</p>
+   <div class="opts">${p.map((oi,k)=>`<button class="opt${ex.ans[i]===oi?" sel":""}" data-act="exans" data-o="${oi}"><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+   <div class="row" style="margin-top:16px;justify-content:space-between"><button data-act="exnav" data-d="-1" ${i===0?"disabled":""}>→ السابق</button><button data-act="exflag">${ex.flag[i]?"إلغاء العلامة":"علّم للمراجعة"}</button><button class="btn2" data-act="exnav" data-d="1" ${i===39?"disabled":""}>التالي ←</button></div>
+  </div>
+  <div class="card"><h3>الأسئلة</h3><div class="qgrid">${ex.ids.map((_,k)=>`<button class="${ex.ans[k]!==null?"ans":""} ${k===i?"cur":""} ${ex.flag[k]?"flg":""}" data-act="exgo" data-i="${k}">${k+1}</button>`).join("")}</div>
+  <p class="mute" style="font-size:13px">المعبّأ = مجاوب · الخط السفلي = معلَّم</p></div></div>`;
+  const tm=document.getElementById("tm");
+  const upd=()=>{const left=ex.start+ex.dur-Date.now();if(left<=0){finishExam();return}const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);tm.textContent=`${m}:${String(s).padStart(2,"0")}`;tm.classList.toggle("low",left<5*60000)};
+  upd();tick=setInterval(upd,1000);
+}
+function finishExam(){
+  const ex=st.ex;ex.done=true;ex.end=Date.now();
+  let s=0;ex.ids.forEach((id,k)=>{const ok=ex.ans[k]===Q[id].a;if(ok)s++;record(id,ok)});
+  ex.score=s;const d=new Date();
+  hist.push({d:`${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`,s,p:Math.round(s/40*100)});S.set("hist",hist);S.set("exam",ex);
+  dlg.innerHTML="";render();window.scrollTo(0,0);
+}
+function examResult(){
+  const ex=st.ex,s=ex.score,p=Math.round(s/40*100),used=Math.round(((ex.end||Date.now())-ex.start)/60000);
+  const by={};ex.ids.forEach((id,k)=>{const c=Q[id].ch;by[c]=by[c]||{c:0,t:0};by[c].t++;if(ex.ans[k]===Q[id].a)by[c].c++});
+  const msg=p>=90?"ممتاز! مستواك جاهز تماماً.":p>=75?"قوي جداً — راجع الأخطاء وتصير فوق 90.":p>=60?"كويس، بس ركّز على الشباتر الضعيفة تحت.":"تحتاج مراجعة: اقرأ المراجعة السريعة وتدرّب بالشباتر.";
+  const list=ex.ids.map((id,k)=>({id,k})).filter(x=>!ex.wrongOnly||ex.ans[x.k]!==Q[x.id].a);
+  app.innerHTML=`<div class="hero"><div class="heroL"><p style="margin:0;opacity:.8">نتيجتك</p><div class="big">${s}/40</div><p style="font-size:22px;margin:6px 0">${p}% · ${msg}</p><p style="opacity:.8;margin:0">الوقت المستخدم: ${used} دقيقة</p>
+   <div class="row" style="margin-top:16px"><button class="btn" data-act="newexam">اختبار جديد</button>${s<40?`<button data-act="prwrong" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">تدرّب على أخطاء هذا الاختبار</button>`:""}</div></div>
+   <div class="card"><h3>أداؤك حسب الشابتر</h3>${Object.keys(CH).filter(k=>by[k]).map(k=>{const r=Math.round(by[k].c/by[k].t*100);return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span class="en" style="font-size:14px">${esc(CH[k])}</span><b>${by[k].c}/${by[k].t}</b></div><div class="bar"><i style="width:${r}%;background:${r<60?"var(--bad)":"var(--ok)"}"></i></div></div>`}).join("")}</div></div>
+  <div class="row" style="justify-content:space-between;margin:24px 0 10px"><h2 style="margin:0">مراجعة الإجابات</h2><button class="chip" aria-pressed="${ex.wrongOnly}" data-act="wrongonly">الأخطاء فقط</button></div>
+  ${list.map(({id,k})=>{const q=Q[id],ua=ex.ans[k];return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>${k+1}. ${ua===q.a?"✓ صح":ua===null?"— بدون إجابة":"✗ خطأ"}</b><span class="tag en">${esc(CH[q.ch])}</span></div>
+   <p class="q en">${esc(q.q)}</p><div class="opts">${ex.perm[k].map((oi,j)=>`<div class="opt ${oi===q.a?"ok":oi===ua?"bad":""}" style="border:2px solid var(--line);border-radius:12px"><b>${L[j]}</b><span>${esc(q.o[oi])}</span></div>`).join("")}</div>${q.e?`<div class="exp">${esc(q.e)}</div>`:""}</div>`}).join("")||`<p class="mute">ما عندك أخطاء 👏</p>`}`;
+}
+
+/* ---------- PRACTICE ---------- */
+function startPractice(ids,label){st.pr={ids:shuf(ids),perm:null,i:0,sel:null,score:0,label};st.pr.perm=st.pr.ids.map(i=>perm(Q[i]));st.view="practice";history.replaceState(null,"","#practice");render();window.scrollTo(0,0)}
+let prSel=S.get("prSel",{ch:"all",n:"20"});
+function practice(){
+  const pr=st.pr;
+  if(!pr){
+    app.innerHTML=`<div class="card" style="max-width:820px"><h2>بنك الأسئلة</h2><p>اختر شابتر وعدد الأسئلة. تشوف الإجابة الصحيحة والشرح مباشرة بعد كل سؤال، وأخطاؤك تنحفظ في صفحة "أخطائي".</p>
+    <h3>الشابتر</h3><div class="row">${[["all","كل الشباتر"],...Object.keys(CH).map(k=>[k,CH[k].split(" · ")[0]])].map(([k,n])=>`<button class="chip en" aria-pressed="${prSel.ch===k}" data-act="psel" data-ch="${k}">${esc(n)}</button>`).join("")}</div>
+    <h3 style="margin-top:16px">عدد الأسئلة</h3><div class="row">${["10","20","40","all"].map(n=>`<button class="chip" aria-pressed="${prSel.n===n}" data-act="pn" data-n="${n}">${n==="all"?"الكل":n}</button>`).join("")}</div>
+    <p class="mute">متوفر: ${Q.filter(q=>prSel.ch==="all"||q.ch===prSel.ch).length} سؤال</p>
+    <button class="btn" data-act="prstart">ابدأ التدريب</button></div>`;return;
+  }
+  if(pr.i>=pr.ids.length){const p=Math.round(pr.score/pr.ids.length*100);
+    app.innerHTML=`<div class="card" style="max-width:640px"><h2>انتهى التدريب</h2><div class="big">${pr.score}/${pr.ids.length}</div><p style="font-size:20px">${p}%</p><div class="row"><button class="btn" data-act="prretry">أعد نفس الأسئلة</button><button data-act="prnew">تدريب جديد</button>${Object.keys(mist).length?`<button data-act="go" data-v="mistakes">أخطائي</button>`:""}</div></div>`;return}
+  const q=Q[pr.ids[pr.i]],p=pr.perm[pr.i],sel=pr.sel;
+  app.innerHTML=`<div class="card" style="max-width:820px">
+   <div class="row" style="justify-content:space-between"><b>${esc(pr.label)} · ${pr.i+1}/${pr.ids.length}</b><span>النتيجة: ${pr.score}</span></div>
+   <div class="bar" style="margin:10px 0"><i style="width:${pr.i/pr.ids.length*100}%"></i></div>
+   <span class="tag en">${esc(CH[q.ch])}</span><p class="q en">${esc(q.q)}</p>
+   <div class="opts">${p.map((oi,k)=>`<button class="opt ${sel===null?"":oi===q.a?"ok":oi===sel?"bad":""}" data-act="pans" data-o="${oi}" ${sel!==null?"disabled":""}><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+   ${sel!==null?`<div class="exp"><b>${sel===q.a?"Correct ✓":"Answer: "+esc(q.o[q.a])}</b>${q.e?"<br>"+esc(q.e):""}</div>`:""}
+   <div class="row" style="margin-top:16px;justify-content:space-between"><button data-act="prquit">إنهاء</button>${sel!==null?`<button class="btn2" data-act="pnext">التالي ←</button>`:""}</div></div>`;
+}
+
+/* ---------- REVIEW ---------- */
+function review(){app.innerHTML="";app.appendChild(document.getElementById("reviewTpl").content.cloneNode(true))}
+
+/* ---------- CARDS ---------- */
+function cards(){
+  const f=st.fc;if(!f.order){f.order=FC.map((_,i)=>i).filter(i=>f.ch==="all"||FC[i][0]===f.ch)}
+  const n=f.order.length,c=FC[f.order[f.i]];
+  app.innerHTML=`<h2>بطاقات المصطلحات</h2><div class="row" style="margin-bottom:14px">${[["all","الكل"],...Object.keys(CH).map(k=>[k,CH[k].split(" · ")[0]])].map(([k,t])=>`<button class="chip en" aria-pressed="${f.ch===k}" data-act="fch" data-ch="${k}">${esc(t)}</button>`).join("")}</div>
+  <div style="max-width:640px"><button class="fc en ${f.flip?"back":""}" data-act="flip">${esc(f.flip?c[2]:c[1])}</button>
+  <p class="mute" style="text-align:center">${f.i+1} / ${n} · اضغط على البطاقة لقلبها (أو مسافة)</p>
+  <div class="row" style="justify-content:center"><button data-act="fnav" data-d="-1">→ السابقة</button><button data-act="fshuf">خلط</button><button class="btn2" data-act="fnav" data-d="1">التالية ←</button></div></div>`;
+}
+
+/* ---------- MISTAKES ---------- */
+function mistakes(){
+  const ids=Object.keys(mist).map(Number).filter(i=>Q[i]).sort((a,b)=>mist[b]-mist[a]);
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">أخطائي (${ids.length})</h2><div class="row">${ids.length?`<button class="btn" data-act="prmist">تدرّب على أخطائي</button><button data-act="clrask">مسح القائمة</button>`:""}</div></div>
+  <p class="mute">أي سؤال تغلط فيه بالاختبار أو التدريب ينضاف هنا، وينشال تلقائياً لما تجاوبه صح.</p>
+  <div class="card">${ids.map(i=>{const q=Q[i];return `<div class="mitem"><div class="row" style="justify-content:space-between"><span class="tag en">${esc(CH[q.ch])}</span><span class="mute" style="font-size:13px">غلطت ${mist[i]}×</span></div><p class="en" style="font-weight:600;margin:8px 0 4px">${esc(q.q)}</p><p class="en" style="margin:0;color:var(--ok)">✓ ${esc(q.o[q.a])}</p>${q.e?`<p class="en mute" style="margin:4px 0 0;font-size:14px">${esc(q.e)}</p>`:""}</div>`}).join("")||`<p>ما عندك أخطاء محفوظة. ابدأ <a href="#exam" data-act="go" data-v="exam">اختبار تجريبي</a>.</p>`}</div>`;
+}
+
+/* ---------- dialog ---------- */
+function ask(text,okAct,okLabel){dlg.innerHTML=`<div class="dlg"><div class="card"><p style="font-size:18px">${text}</p><div class="row"><button class="btn" data-act="${okAct}">${okLabel}</button><button data-act="dclose">رجوع</button></div></div></div>`}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const nb=e.target.closest("#nav button");if(nb){setView(nb.dataset.v);return}
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(b.tagName==="A")e.preventDefault();
+  const ex=st.ex,pr=st.pr,f=st.fc;
+  switch(a){
+    case"go":setView(b.dataset.v);break;
+    case"goexam":setView("exam");break;
+    case"startexam":newExam(+document.getElementById("dur").value);render();break;
+    case"newexam":st.ex=null;S.set("exam",null);render();break;
+    case"exans":ex.ans[ex.cur]=+b.dataset.o;S.set("exam",ex);render();break;
+    case"exnav":ex.cur=Math.max(0,Math.min(39,ex.cur+ +b.dataset.d));S.set("exam",ex);render();break;
+    case"exgo":ex.cur=+b.dataset.i;S.set("exam",ex);render();break;
+    case"exflag":ex.flag[ex.cur]=!ex.flag[ex.cur];S.set("exam",ex);render();break;
+    case"submitask":{const un=ex.ans.filter(x=>x===null).length;ask(un?`باقي ${un} سؤال بدون إجابة. تبي تسلّم؟`:"متأكد تبي تسلّم الاختبار؟","submit","سلّم");break}
+    case"submit":finishExam();break;
+    case"dclose":dlg.innerHTML="";break;
+    case"wrongonly":ex.wrongOnly=!ex.wrongOnly;render();break;
+    case"prwrong":startPractice(ex.ids.filter((id,k)=>ex.ans[k]!==Q[id].a),"أخطاء الاختبار");break;
+    case"prch":startPractice(Q.filter(q=>q.ch===b.dataset.ch).map(q=>q.id),CH[b.dataset.ch].split(" · ")[0]);break;
+    case"psel":prSel.ch=b.dataset.ch;S.set("prSel",prSel);render();break;
+    case"pn":prSel.n=b.dataset.n;S.set("prSel",prSel);render();break;
+    case"prstart":{let ids=shuf(Q.filter(q=>prSel.ch==="all"||q.ch===prSel.ch).map(q=>q.id));if(prSel.n!=="all")ids=ids.slice(0,+prSel.n);startPractice(ids,prSel.ch==="all"?"كل الشباتر":CH[prSel.ch].split(" · ")[0]);break}
+    case"pans":{if(pr.sel!==null)break;pr.sel=+b.dataset.o;const ok=pr.sel===Q[pr.ids[pr.i]].a;if(ok)pr.score++;record(pr.ids[pr.i],ok);render();break}
+    case"pnext":pr.i++;pr.sel=null;render();window.scrollTo(0,0);break;
+    case"prquit":pr.i=pr.ids.length;render();break;
+    case"prretry":startPractice(pr.ids,pr.label);break;
+    case"prnew":st.pr=null;render();break;
+    case"prmist":startPractice(Object.keys(mist).map(Number).filter(i=>Q[i]),"أخطائي");break;
+    case"clrask":ask("تمسح كل الأخطاء المحفوظة؟","clr","امسح");break;
+    case"clr":mist={};S.set("mist",mist);dlg.innerHTML="";render();break;
+    case"flip":f.flip=!f.flip;render();break;
+    case"fnav":f.i=(f.i+ +b.dataset.d+f.order.length)%f.order.length;f.flip=false;render();break;
+    case"fshuf":f.order=shuf(f.order);f.i=0;f.flip=false;render();break;
+    case"fch":f.ch=b.dataset.ch;f.order=null;f.i=0;f.flip=false;render();break;
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(dlg.innerHTML)return;
+  if(st.view==="cards"){if(e.key===" "){e.preventDefault();st.fc.flip=!st.fc.flip;render()}else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){const d=e.key==="ArrowLeft"?1:-1;const f=st.fc;f.i=(f.i+d+f.order.length)%f.order.length;f.flip=false;render()}}
+  if(st.view==="exam"&&st.ex&&!st.ex.done){if(e.key==="ArrowLeft"&&st.ex.cur<39){st.ex.cur++;render()}else if(e.key==="ArrowRight"&&st.ex.cur>0){st.ex.cur--;render()}}
+});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["home","exam","practice","review","cards","mistakes"].includes(h)&&h!==st.view){st.view=h;render()}else if(h.startsWith("r")&&st.view!=="review"){}});
+
+function snap(){window.claude?.hot?.snapshot?.(()=>({view:st.view,ex:st.ex,pr:st.pr,fc:st.fc}))}
+function start(d){
+  const saved=S.get("exam",null);
+  st.ex=d&&d.ex!==undefined?d.ex:saved;
+  if(d&&d.pr)st.pr=d.pr;if(d&&d.fc)st.fc=d.fc;
+  const h=location.hash.slice(1);
+  st.view=["home","exam","practice","review","cards","mistakes"].includes(h)?h:(d&&d.view)||"home";
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
